@@ -35,7 +35,7 @@ export const EXPERIENCES = [
       'Built dialer & agent analytics using ClickHouse Materialized Views (with PostgreSQL staging fallback), Redis-backed live session/beacon logout tracking, automated Kafka call-completion schedulers, and Prometheus/Grafana observability.',
       'Authored 100+ new unit test files (JUnit/Mockito) and 49+ Flyway/SQL migrations across core services, tuning composite indexes and cursor-based pagination.',
     ],
-    tech: ['Java 21', 'Spring Boot 3', 'Kafka', 'WebSockets', 'PostgreSQL', 'ClickHouse', 'Redis', 'AWS S3', 'Next.js'],
+    tech: ['Java 21', 'Spring Boot 3', 'Kafka', 'WebSockets', 'PostgreSQL', 'Redis', 'AWS S3', 'Next.js'],
   },
   {
     company: 'SmartInternz',
@@ -163,7 +163,7 @@ export const SKILL_ROWS = [
   },
   {
     label: 'Data & Cloud',
-    items: ['PostgreSQL', 'ClickHouse', 'Redis', 'AWS S3', 'MySQL', 'MongoDB'],
+    items: ['PostgreSQL', 'Redis', 'AWS S3', 'MySQL', 'MongoDB', 'SQLite'],
   },
   {
     label: 'Frontend & Testing',
@@ -172,7 +172,7 @@ export const SKILL_ROWS = [
 ];
 
 export const EXPOSURE_NOTE =
-  'Also used in production: Spring Security, Spring Retry, Resilience4j, Caffeine, Quartz, JSch (SFTP), OpenTelemetry / Micrometer, HashiCorp Vault, TanStack Query, React Flow, AG Grid, Metabase.';
+  'Also used in production: ClickHouse, Spring Security, Spring Retry, Resilience4j, Caffeine, Quartz, JSch (SFTP), OpenTelemetry / Micrometer, HashiCorp Vault, TanStack Query, React Flow, AG Grid, Metabase.';
 
 export const EDUCATION = {
   school: 'Amrita School of Engineering, Coimbatore',
