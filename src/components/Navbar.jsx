@@ -2,7 +2,7 @@ import React from 'react';
 import { useTheme } from '../context/ThemeContext';
 import { PROFILE } from '../data/portfolioData';
 
-const Navbar = ({ onOpenCmd }) => {
+const Navbar = ({ onOpenCmd, activeSection }) => {
   const { theme, toggleTheme } = useTheme();
 
   const links = [
@@ -23,11 +23,18 @@ const Navbar = ({ onOpenCmd }) => {
         </a>
 
         <nav className="nav-links-row" aria-label="Primary navigation">
-          {links.map((item) => (
-            <a key={item.href} href={item.href} className="nav-link-pill">
-              {item.label}
-            </a>
-          ))}
+          {links.map((item) => {
+            const id = item.href.replace('#', '');
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                className={`nav-link-pill ${activeSection === id ? 'active' : ''}`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
         </nav>
 
         <div className="nav-actions-row">

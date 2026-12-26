@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
 import { FEATURED_PROJECTS, MORE_PROJECTS } from '../data/portfolioData';
+import ProjectModal from '../components/ProjectModal';
 
 const PROJECT_FILTERS = ['All', 'Backend & Full-Stack', 'Databases & Algorithms', 'ML & 3D'];
 
 const ProjectsSection = () => {
   const [filter, setFilter] = useState('All');
+  const [selectedProject, setSelectedProject] = useState(null);
 
   const visibleFeatured =
     filter === 'All'
@@ -46,7 +48,7 @@ const ProjectsSection = () => {
           <div className="featured-projects-grid">
             {visibleFeatured.map((project) => (
               <article key={project.id} className="bento-card project-bento-card">
-                <div className="project-thumb-wrap">
+                <div className="project-thumb-wrap" style={{ cursor: 'pointer' }} onClick={() => setSelectedProject(project)}>
                   <img src={project.image} alt={project.title} className="project-thumb" />
                   <span className="project-index-badge">
                     {project.index} · {project.category}
@@ -81,7 +83,14 @@ const ProjectsSection = () => {
                     ))}
                   </div>
 
-                  <div style={{ display: 'flex', gap: '0.6rem', paddingTop: '0.35rem' }}>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem', paddingTop: '0.35rem' }}>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedProject(project)}
+                      className="btn-ghost btn-sm"
+                    >
+                      Deep Dive ⤢
+                    </button>
                     <a
                       href={project.codeUrl}
                       target="_blank"
@@ -148,6 +157,8 @@ const ProjectsSection = () => {
           </>
         )}
       </div>
+
+      <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
     </section>
   );
 };

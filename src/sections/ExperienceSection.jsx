@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { EXPERIENCES } from '../data/portfolioData';
+import SystemSimulator from '../components/SystemSimulator';
 
 const DOMAIN_FILTERS = ['All', 'Real-Time & Kafka', 'Integrations & Cloud', 'Analytics & Testing'];
 
@@ -60,29 +61,8 @@ const ExperienceSection = () => {
               {credresolve.summary}
             </p>
 
-            {/* Production Request / Event Architecture Strip */}
-            <div className="arch-strip" aria-label="Production architecture overview">
-              <div className="arch-node">
-                <div className="arch-node-step">01 Client</div>
-                <div className="arch-node-title">Next.js + TypeScript</div>
-                <div className="arch-node-sub">Live Chat &amp; Bulk Dashboards</div>
-              </div>
-              <div className="arch-node">
-                <div className="arch-node-step">02 Gateway</div>
-                <div className="arch-node-title">Spring Cloud Gateway</div>
-                <div className="arch-node-sub">WebFlux · JWT WS Upgrade</div>
-              </div>
-              <div className="arch-node">
-                <div className="arch-node-step">03 Services</div>
-                <div className="arch-node-title">8 Spring Boot 3 Services</div>
-                <div className="arch-node-sub">Kafka · Strategy/Factory APIs</div>
-              </div>
-              <div className="arch-node">
-                <div className="arch-node-step">04 Data &amp; Ops</div>
-                <div className="arch-node-title">Postgres · Redis · ClickHouse</div>
-                <div className="arch-node-sub">AWS S3 · Prometheus/Grafana</div>
-              </div>
-            </div>
+            {/* Interactive Production Request / Event Pipeline Simulator */}
+            <SystemSimulator />
 
             {/* Domain Filter Bar */}
             <div className="filter-bar" style={{ marginTop: '1.1rem' }}>

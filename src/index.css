@@ -946,3 +946,150 @@ button {
   font-size: 0.84rem;
   color: var(--text-muted);
 }
+
+/* Creative Upgrade: Scroll Progress, Active Nav, Spotlight, Simulator & Modal */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-secondary), var(--green));
+  z-index: 120;
+  transition: width 0.08s linear;
+}
+
+.nav-link-pill.active {
+  color: var(--text-primary);
+  background: var(--accent-soft);
+}
+
+.bento-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    var(--spotlight),
+    transparent 70%
+  );
+  transition: opacity 0.25s ease;
+}
+
+.bento-card:hover::after {
+  opacity: 1;
+}
+
+/* Interactive System Simulator */
+.sim-container {
+  margin: 1.25rem 0;
+  padding: 1.15rem;
+  border-radius: 14px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+}
+
+.sim-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.arch-node-btn {
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.arch-node-btn:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-2px);
+}
+
+.arch-node-btn.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent-soft);
+}
+
+.arch-node-btn.running {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px var(--green-soft);
+}
+
+.sim-inspector-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+@media (min-width: 768px) {
+  .sim-inspector-grid {
+    grid-template-columns: 1fr 1.25fr;
+  }
+}
+
+.sim-detail-box {
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+}
+
+.sim-log-box {
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  background: var(--terminal-bg);
+  color: #34d399;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.74rem;
+  line-height: 1.6;
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+.sim-log-line + .sim-log-line {
+  margin-top: 0.2rem;
+}
+
+/* Project Deep-Dive Modal */
+.project-modal {
+  width: 100%;
+  max-width: 720px;
+  border-radius: 18px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  max-height: 88vh;
+  overflow-y: auto;
+}
+
+.project-modal-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: rgba(9, 9, 11, 0.78);
+  color: #fafafa;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+}
+
+.modal-close-btn:hover {
+  background: rgba(9, 9, 11, 0.95);
+}
