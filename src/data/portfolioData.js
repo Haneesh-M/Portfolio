@@ -1,6 +1,5 @@
 import expenseScreenshot from '../images/Expense Sharing.png';
-import splitLedgerScreenshot from '../images/Split Ledger.png';
-import socialAppScreenshot from '../images/Social-App.png';
+import socialAppScreenshot from '../images/social-app-preview.jpg';
 import avatarImg from '../images/Navbar-Haneesh.jpg';
 
 export const PROFILE = {
@@ -99,8 +98,7 @@ export const FEATURED_PROJECTS = [
       'Eliminated floating-point calculation errors and minimized the total number of settlement transactions per group.',
     tech: ['React.js', 'Node.js', 'Express.js', 'SQLite', 'REST APIs'],
     image: expenseScreenshot,
-    secondaryImage: splitLedgerScreenshot,
-    imageAlt: 'Expense Sharing Application (Pulse Vault / Split Ledger) interface screenshot',
+    imageAlt: 'Expense Sharing Application (Pulse Vault) interface screenshot',
     demoUrl: 'https://expense-sharing-application-two.vercel.app/',
     demoLabel: 'Live Demo',
     codeUrl: 'https://github.com/Haneesh-M/Expense-Sharing-Application',
