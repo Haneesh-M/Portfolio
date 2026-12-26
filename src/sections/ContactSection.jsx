@@ -34,7 +34,7 @@ const ContactSection = () => {
   return (
     <section id="contact" className="section-block">
       <div className="container">
-        <div className="section-kicker">05 // Contact</div>
+        <div className="section-kicker">06 // Contact</div>
         <h2 className="section-heading">Let&apos;s Build Something Reliable</h2>
         <p className="section-lead">
           Reach out for system architecture discussions, engineering collaborations, or technical inquiries.

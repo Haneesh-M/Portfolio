@@ -1093,3 +1093,47 @@ button {
 .modal-close-btn:hover {
   background: rgba(9, 9, 11, 0.95);
 }
+
+/* Editorial Serif Contrast & Interactive Career Story */
+.serif-accent {
+  font-family: 'Newsreader', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.story-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  margin-top: 1.75rem;
+}
+
+@media (min-width: 860px) {
+  .story-grid {
+    grid-template-columns: 0.9fr 1.1fr;
+  }
+}
+
+.story-nav-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.story-step-btn {
+  text-align: left;
+  padding: 0.95rem 1.1rem;
+  cursor: pointer;
+}
+
+.story-step-btn.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.story-detail-card {
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}

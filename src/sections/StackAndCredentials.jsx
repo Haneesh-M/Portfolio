@@ -6,7 +6,7 @@ const StackAndCredentials = () => {
     <>
       <section id="stack" className="section-block">
         <div className="container">
-          <div className="section-kicker">03 // Technical Stack</div>
+          <div className="section-kicker">04 // Technical Stack</div>
           <h2 className="section-heading">Core Technologies</h2>
           <p className="section-lead">
             Production-tested across backend microservices, event streaming, data modeling, and modern React/Next.js UIs.
@@ -37,7 +37,7 @@ const StackAndCredentials = () => {
 
       <section id="credentials" className="section-block" style={{ paddingTop: '1.5rem' }}>
         <div className="container">
-          <div className="section-kicker">04 // Background &amp; Credentials</div>
+          <div className="section-kicker">05 // Background &amp; Credentials</div>
           <h2 className="section-heading">Education &amp; Certifications</h2>
 
           <div className="credentials-grid">

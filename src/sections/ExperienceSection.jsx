@@ -18,8 +18,10 @@ const ExperienceSection = () => {
   return (
     <section id="experience" className="section-block">
       <div className="container">
-        <div className="section-kicker">01 // Experience &amp; Production Systems</div>
-        <h2 className="section-heading">Engineering Impact</h2>
+        <div className="section-kicker">02 // Experience &amp; Production Systems</div>
+        <h2 className="section-heading">
+          Engineering <span className="serif-accent">Impact</span>
+        </h2>
         <p className="section-lead">
           Shipping multi-tenant backend services, real-time messaging, and full-stack workflows in production.
         </p>

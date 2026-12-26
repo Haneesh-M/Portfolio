@@ -23,8 +23,10 @@ const ProjectsSection = () => {
       <div className="container">
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: '1rem' }}>
           <div>
-            <div className="section-kicker">02 // Selected Engineering Work</div>
-            <h2 className="section-heading">Featured Projects</h2>
+            <div className="section-kicker">01 // Selected Case Studies</div>
+            <h2 className="section-heading">
+              Featured <span className="serif-accent">Case Studies</span>
+            </h2>
             <p className="section-lead">
               Full-stack platforms, ACID-compliant financial ledgers, real-time messaging, and database engineering.
             </p>

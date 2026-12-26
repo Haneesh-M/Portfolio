@@ -3,12 +3,13 @@ import Navbar from './components/Navbar';
 import CommandPalette from './components/CommandPalette';
 import Footer from './components/Footer';
 import HeroBento from './sections/HeroBento';
-import ExperienceSection from './sections/ExperienceSection';
 import ProjectsSection from './sections/ProjectsSection';
+import ExperienceSection from './sections/ExperienceSection';
+import StoryTimeline from './sections/StoryTimeline';
 import StackAndCredentials from './sections/StackAndCredentials';
 import ContactSection from './sections/ContactSection';
 
-const SECTION_IDS = ['overview', 'experience', 'projects', 'stack', 'credentials', 'contact'];
+const SECTION_IDS = ['overview', 'projects', 'experience', 'story', 'stack', 'credentials', 'contact'];
 
 function App() {
   const [cmdOpen, setCmdOpen] = useState(false);
@@ -75,8 +76,9 @@ function App() {
 
       <main>
         <HeroBento onOpenCmd={() => setCmdOpen(true)} />
-        <ExperienceSection />
         <ProjectsSection />
+        <ExperienceSection />
+        <StoryTimeline />
         <StackAndCredentials />
         <ContactSection />
       </main>

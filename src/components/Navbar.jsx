@@ -7,10 +7,10 @@ const Navbar = ({ onOpenCmd, activeSection }) => {
 
   const links = [
     { label: 'Overview', href: '#overview' },
+    { label: 'Case Studies', href: '#projects' },
     { label: 'Experience', href: '#experience' },
-    { label: 'Projects', href: '#projects' },
+    { label: 'Story', href: '#story' },
     { label: 'Stack', href: '#stack' },
-    { label: 'Education', href: '#credentials' },
     { label: 'Contact', href: '#contact' },
   ];
 

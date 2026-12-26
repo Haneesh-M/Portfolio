@@ -21,39 +21,39 @@ const HeroBento = ({ onOpenCmd }) => {
     <section id="overview" className="hero-section">
       <div className="container">
         <div className="hero-bento-grid">
-          {/* Primary Identity Card */}
           <div className="bento-card hero-main-card">
             <div>
-              <div className="status-pill">
-                <span className="pulse-dot" />
-                <span>Software Engineer @ {PROFILE.company} · {PROFILE.location}</span>
+              <div className="mono" style={{ fontSize: '0.76rem', color: 'var(--accent)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+                {PROFILE.role} · {PROFILE.company} · {PROFILE.location}
               </div>
 
               <h1 className="hero-title-xl">
                 {PROFILE.name}
-                <span className="hero-title-gradient">{PROFILE.subrole}</span>
+                <span className="hero-title-gradient">
+                  Building <span className="serif-accent" style={{ fontSize: '1.12em' }}>fault-tolerant</span> backend &amp; full-stack systems.
+                </span>
               </h1>
 
-              <p className="hero-desc" style={{ marginTop: '1.1rem' }}>
+              <p className="hero-desc" style={{ marginTop: '1.05rem' }}>
                 {PROFILE.headline}
               </p>
             </div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.1rem' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.05rem' }}>
               <div className="hero-cta-row">
-                <a href="#projects" className="btn-solid">
-                  Explore Projects ↓
-                </a>
                 <a
                   href={PROFILE.resumeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-ghost"
+                  className="btn-solid"
                 >
-                  Master Resume ↗
+                  Download Résumé ↗
+                </a>
+                <a href="#projects" className="btn-ghost">
+                  Selected Case Studies ↓
                 </a>
                 <button type="button" onClick={handleCopyEmail} className="btn-ghost">
-                  {copied ? '✓ Email Copied' : 'Copy Email'}
+                  {copied ? '✓ Email Copied' : 'Email me'}
                 </button>
               </div>
 
@@ -73,7 +73,6 @@ const HeroBento = ({ onOpenCmd }) => {
             </div>
           </div>
 
-          {/* Interactive Engineer Terminal Card */}
           <div className="terminal-card">
             <div className="terminal-header">
               <div className="window-dots" aria-hidden="true">
@@ -115,7 +114,6 @@ const HeroBento = ({ onOpenCmd }) => {
           </div>
         </div>
 
-        {/* Verified Impact Metrics Row */}
         <div className="metrics-bento-row">
           {IMPACT_METRICS.map((metric) => (
             <div key={metric.label} className="bento-card metric-tile">
