@@ -63,7 +63,7 @@ export const TERMINAL_TABS = [
       { key: '[tests]', value: '100+ JUnit/Mockito unit test files authored' },
       { key: '[schema]', value: '49+ Flyway migrations & composite index tuning' },
       { key: '[apis]', value: '60+ REST endpoints & config-driven webhooks' },
-      { key: '[status]', value: '200 OK · Open to SDE opportunities' },
+      { key: '[status]', value: '200 OK · Production systems active' },
     ],
   },
 ];

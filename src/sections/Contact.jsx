@@ -108,7 +108,6 @@ const Contact = () => {
 
                     <div className="contact-info-container glass-card">
                         <div className="info-header">
-                            <span className="status-badge">Open to Software Engineering roles</span>
                             <h3>Contact Information</h3>
                             <p>Feel free to reach out for backend/full-stack roles, technical collaborations, or system design discussions.</p>
                         </div>
