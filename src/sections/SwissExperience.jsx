@@ -25,7 +25,7 @@ const SCENARIOS = {
 const NODES = [
   { step: '01 Client', title: 'Next.js + TS', detail: 'Two-way live chat UI, cursor pagination, and CSV error export.' },
   { step: '02 Gateway', title: 'Spring Cloud Gateway', detail: 'WebFlux reactive routing with JWT WebSocket upgrade auth.' },
-  { step: '03 Services', title: '8 Spring Boot 3 Services', detail: 'Java 21 microservices, Kafka pipelines, 10+ CPaaS/AI voice providers.' },
+  { step: '03 Services', title: '5 Spring Boot 3 Services', detail: 'Java 21 microservices, Kafka pipelines, 10+ CPaaS/AI voice providers.' },
   { step: '04 Storage', title: 'Postgres · Redis · ClickHouse', detail: '49+ Flyway migrations, ClickHouse MVs, Redis sessions, AWS S3.' },
 ];
 

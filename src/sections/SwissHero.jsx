@@ -2,8 +2,8 @@ import React, { useState } from 'react';
 import { PROFILE } from '../data/portfolioData';
 
 const METRICS = [
-  { num: '700+', cap: 'Production Commits' },
-  { num: '08', cap: 'Microservices' },
+  { num: '400+', cap: 'Production Commits' },
+  { num: '05', cap: 'Microservices' },
   { num: '100+', cap: 'Unit Test Files' },
   { num: '49+', cap: 'DB Migrations' },
   { num: '7.7', cap: 'B.Tech CSE CGPA' },

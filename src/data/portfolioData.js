@@ -26,8 +26,8 @@ export const PROFILE = {
 };
 
 export const IMPACT_METRICS = [
-  { value: '700+', label: 'Production Commits', detail: 'Non-merge commits across 8 services' },
-  { value: '8', label: 'Microservices', detail: 'Java 21 / Spring Boot 3 & Next.js' },
+  { value: '400+', label: 'Production Commits', detail: 'Non-merge commits across 5 services' },
+  { value: '5', label: 'Microservices', detail: 'Java 21 / Spring Boot 3 & Next.js' },
   { value: '100+', label: 'Unit Test Files', detail: 'JUnit 5 & Mockito test suites' },
   { value: '49+', label: 'DB Migrations', detail: 'Flyway & PostgreSQL schema tuning' },
 ];
@@ -59,7 +59,7 @@ export const TERMINAL_TABS = [
     id: 'metrics',
     filename: 'impact.log',
     lines: [
-      { key: '[prod]', value: '700+ non-merge commits across 8 microservices' },
+      { key: '[prod]', value: '400+ non-merge commits across 5 microservices' },
       { key: '[tests]', value: '100+ JUnit/Mockito unit test files authored' },
       { key: '[schema]', value: '49+ Flyway migrations & composite index tuning' },
       { key: '[apis]', value: '60+ REST endpoints & config-driven webhooks' },
@@ -78,7 +78,7 @@ export const EXPERIENCES = [
     badge: 'Current',
     logo: null,
     summary:
-      'Building a multi-tenant CPaaS, cloud dialer, and CRM platform across 8 Java 21 / Spring Boot 3 and Next.js / TypeScript microservices.',
+      'Building a multi-tenant CPaaS, cloud dialer, and CRM platform across 5 Java 21 / Spring Boot 3 and Next.js / TypeScript microservices.',
     highlights: [
       {
         domain: 'Real-Time & Kafka',
