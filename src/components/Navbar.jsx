@@ -1,85 +1,91 @@
-import React, { useState, useEffect } from 'react';
-import { useTheme } from '../context/ThemeContext';
-import profilePic from '../images/Navbar-Haneesh.jpg';
-import './Navbar.css';
+import React, { useState } from 'react';
+import { PROFILE } from '../data/portfolioData';
+import { SunIcon, MoonIcon, MenuIcon, CloseIcon, FileIcon } from './Icons';
 
-const Navbar = () => {
-    const [isOpen, setIsOpen] = useState(false);
-    const [isScrolled, setIsScrolled] = useState(false);
-    const { theme, toggleTheme } = useTheme();
+const NAV_ITEMS = [
+  { label: 'Experience', href: '#experience' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Education', href: '#education' },
+  { label: 'Contact', href: '#contact' },
+];
 
-    useEffect(() => {
-        const handleScroll = () => {
-            setIsScrolled(window.scrollY > 50);
-        };
-        window.addEventListener('scroll', handleScroll);
-        return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
+const Navbar = ({ theme, toggleTheme }) => {
+  const [menuOpen, setMenuOpen] = useState(false);
 
-    const navLinks = ['Home', 'About', 'Skills', 'Projects', 'Education', 'Experience', 'Certifications', 'Contact'];
+  const closeMenu = () => setMenuOpen(false);
 
-    return (
-        <header className={`navbar ${isScrolled ? 'scrolled' : ''}`}>
-            <div className="nav-container container">
-                <a href="#home" className="logo">
-                    <img src={profilePic} alt="Profile" className="nav-profile-pic" />
-                    <span className="logo-text">Haneesh</span>
-                </a>
+  return (
+    <header className="navbar">
+      <div className="container nav-inner">
+        <a href="#home" className="nav-brand" onClick={closeMenu}>
+          <img src={PROFILE.avatar} alt={PROFILE.name} className="nav-avatar" />
+          <span>{PROFILE.name}</span>
+        </a>
 
-                {/* Desktop Nav */}
-                <nav className="desktop-nav">
-                    <ul className="nav-links">
-                        {navLinks.map((link) => (
-                            <li key={link}>
-                                <a href={`#${link.toLowerCase()}`} className="nav-link">
-                                    {link}
-                                </a>
-                            </li>
-                        ))}
-                    </ul>
-                </nav>
+        <nav aria-label="Primary navigation">
+          <ul className="nav-links">
+            {NAV_ITEMS.map((item) => (
+              <li key={item.href}>
+                <a href={item.href}>{item.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
-                <div className="nav-actions">
-                    <button onClick={toggleTheme} className="theme-toggle" aria-label="Toggle Theme">
-                        {theme === 'light' ? '🌙' : '☀️'}
-                    </button>
-                    <a href="https://drive.google.com/file/d/1O4x89fysK8_nNPhUw6QpBtzXUuNaUdhA/view" target="_blank" rel="noopener noreferrer" className="btn-primary resume-btn">Resume</a>
+        <div className="nav-actions">
+          <a
+            href={PROFILE.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-primary btn-sm desktop-resume"
+          >
+            <FileIcon size={14} />
+            Resume
+          </a>
+          <button
+            type="button"
+            className="icon-btn"
+            onClick={toggleTheme}
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+          >
+            {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
+          </button>
+          <button
+            type="button"
+            className="icon-btn mobile-menu-btn"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={menuOpen}
+          >
+            {menuOpen ? <CloseIcon /> : <MenuIcon />}
+          </button>
+        </div>
+      </div>
 
-                    {/* Mobile Menu Toggle */}
-                    <button
-                        className={`mobile-toggle ${isOpen ? 'open' : ''}`}
-                        onClick={() => setIsOpen(!isOpen)}
-                        aria-label="Menu"
-                    >
-                        <span className="bar"></span>
-                        <span className="bar"></span>
-                        <span className="bar"></span>
-                    </button>
-                </div>
-            </div>
-
-            {/* Mobile Drawer */}
-            <div className={`mobile-menu ${isOpen ? 'open' : ''}`}>
-                <div className="mobile-header">
-                    <img src={profilePic} alt="Profile" className="nav-profile-pic mobile" />
-                    <span className="logo-text mobile-logo">Haneesh</span>
-                </div>
-                <ul className="mobile-links">
-                    {navLinks.map((link) => (
-                        <li key={link}>
-                            <a
-                                href={`#${link.toLowerCase()}`}
-                                className="mobile-link"
-                                onClick={() => setIsOpen(false)}
-                            >
-                                {link}
-                            </a>
-                        </li>
-                    ))}
-                </ul>
-            </div>
-        </header>
-    );
+      <div className={`mobile-drawer ${menuOpen ? 'open' : ''}`}>
+        <ul>
+          {NAV_ITEMS.map((item) => (
+            <li key={item.href}>
+              <a href={item.href} onClick={closeMenu}>
+                {item.label}
+              </a>
+            </li>
+          ))}
+          <li>
+            <a
+              href={PROFILE.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={closeMenu}
+            >
+              Download Resume (PDF)
+            </a>
+          </li>
+        </ul>
+      </div>
+    </header>
+  );
 };
 
 export default Navbar;

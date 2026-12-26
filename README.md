@@ -1,16 +1,26 @@
-# React + Vite
+# Markapudi Haneesh — Software Engineer Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal SDE portfolio built with **React 19** and **Vite**, featuring light/dark mode, responsive mobile navigation, structured project case studies, verified experience/certifications, and a bundled PDF resume.
 
-Currently, two official plugins are available:
+**Branch:** `portfolio-sde-refresh` (local draft — pending review before merging or deploying)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Highlights
+- **Above-the-fold recruiter CTA row:** Resume (`/resume.pdf`), GitHub, LinkedIn, and clickable `mailto:` Email.
+- **Case-study project cards:** Problem, approach, stack, measurable result, architecture visual or real screenshot, live demo, and source code link.
+- **Credible, scannable Skills grid:** Grouped by Languages, Backend, Databases & Caching, Frontend, and Testing & Tools.
+- **Zero broken forms or mobile overlaps:** Replaced unimplemented contact alert with real email/copy/phone/LinkedIn actions; fixed mobile drawer navigation.
 
-## React Compiler
+## Local Development
+```bash
+npm install
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Production Build
+```bash
+npm run build
+npm run preview
+```
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## License
+Personal portfolio of [Markapudi Haneesh](https://github.com/Haneesh-M).

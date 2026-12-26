@@ -1,29 +1,24 @@
 import React from 'react';
-import './Footer.css';
+import { PROFILE } from '../data/portfolioData';
 
-const Footer = () => {
-    const year = new Date().getFullYear();
-
-    return (
-        <footer className="footer">
-            <div className="container">
-                <div className="footer-content">
-                    <p className="copyright">
-                        &copy; {year} Markapudi Haneesh. All rights reserved.
-                    </p>
-                    <div className="footer-links">
-                        <a href="#home">Home</a>
-                        <a href="#about">About</a>
-                        <a href="#projects">Projects</a>
-                        <a href="#contact">Contact</a>
-                    </div>
-                    <div className="footer-badge">
-                        Built by ❤️ Markapudi Haneesh
-                    </div>
-                </div>
-            </div>
-        </footer>
-    );
-};
+const Footer = () => (
+  <footer className="footer">
+    <div className="container footer-inner">
+      <p>© 2026 {PROFILE.name}. Built with React &amp; Vite.</p>
+      <div className="footer-links">
+        <a href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer">
+          GitHub
+        </a>
+        <a href={PROFILE.linkedinUrl} target="_blank" rel="noopener noreferrer">
+          LinkedIn
+        </a>
+        <a href={`mailto:${PROFILE.email}`}>Email</a>
+        <a href={PROFILE.resumeUrl} target="_blank" rel="noopener noreferrer">
+          Resume
+        </a>
+      </div>
+    </div>
+  </footer>
+);
 
 export default Footer;
