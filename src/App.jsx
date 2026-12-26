@@ -10,6 +10,8 @@ import SwissContact from './sections/SwissContact';
 function App() {
   return (
     <div>
+      <div className="ambient-backdrop" aria-hidden="true" />
+      <div className="ambient-orb" aria-hidden="true" />
       <Masthead />
       <main>
         <SwissHero />

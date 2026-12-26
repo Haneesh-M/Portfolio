@@ -9,8 +9,26 @@ const METRICS = [
   { num: '7.7', cap: 'B.Tech CSE CGPA' },
 ];
 
+const MARQUEE_STACK = [
+  'Java 21',
+  'Spring Boot 3',
+  'Apache Kafka',
+  'WebSockets',
+  'Spring Cloud Gateway',
+  'PostgreSQL',
+  'Redis',
+  'ClickHouse',
+  'AWS S3',
+  'Next.js',
+  'TypeScript',
+  'Docker',
+  'JUnit / Mockito',
+  'Prometheus / Grafana',
+];
+
 const SwissHero = () => {
   const [copied, setCopied] = useState(false);
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
 
   const handleCopy = async () => {
     try {
@@ -22,30 +40,24 @@ const SwissHero = () => {
     }
   };
 
+  const handleTilt = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    setTilt({ rx: (-y * 8).toFixed(2), ry: (x * 10).toFixed(2) });
+  };
+
   return (
     <section id="top" className="editorial-hero">
       <div className="swiss-container">
-        <h1 className="hero-display">
-          Software Engineer crafting <span className="serif">resilient</span> distributed systems.
-        </h1>
-
-        <div className="hero-split">
-          <div className="portrait-frame">
-            <img src={PROFILE.avatar} alt={PROFILE.name} className="portrait-img" />
-            <div>
-              <div style={{ fontWeight: 600, fontSize: '0.98rem' }}>{PROFILE.name}</div>
-              <div className="mono" style={{ fontSize: '0.74rem', color: 'var(--ink-muted)', marginTop: '0.2rem' }}>
-                {PROFILE.subrole}
-              </div>
-              <div style={{ display: 'flex', gap: '0.75rem', marginTop: '0.45rem', fontSize: '0.8rem', color: 'var(--ink-secondary)' }}>
-                <a href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                <a href={PROFILE.linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-              </div>
-            </div>
-          </div>
-
+        <div className="hero-top-grid">
           <div>
+            <h1 className="hero-display">
+              Software Engineer crafting <span className="serif">resilient</span> distributed systems.
+            </h1>
+
             <p className="hero-bio">{PROFILE.headline}</p>
+
             <div className="cta-strip">
               <a href={PROFILE.resumeUrl} target="_blank" rel="noopener noreferrer" className="btn-ink">
                 Download Résumé ↗
@@ -58,6 +70,60 @@ const SwissHero = () => {
               </button>
             </div>
           </div>
+
+          <div className="tilt-card-wrap">
+            <div
+              className="identity-card"
+              onMouseMove={handleTilt}
+              onMouseLeave={() => setTilt({ rx: 0, ry: 0 })}
+              style={{ transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)` }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                <img src={PROFILE.avatar} alt={PROFILE.name} className="portrait-img" />
+                <div>
+                  <div style={{ fontWeight: 700, fontSize: '1.05rem' }}>{PROFILE.name}</div>
+                  <div className="mono" style={{ fontSize: '0.72rem', color: 'var(--signal)', marginTop: '0.15rem' }}>
+                    {PROFILE.role} @ {PROFILE.company}
+                  </div>
+                  <div style={{ display: 'flex', gap: '0.75rem', marginTop: '0.45rem', fontSize: '0.78rem', color: 'var(--ink-secondary)' }}>
+                    <a href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                    <a href={PROFILE.linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+                  </div>
+                </div>
+              </div>
+
+              <div className="id-kv-list mono">
+                <div className="id-kv-row">
+                  <span style={{ color: 'var(--ink-muted)' }}>FOCUS</span>
+                  <span>Backend &amp; Full-Stack</span>
+                </div>
+                <div className="id-kv-row">
+                  <span style={{ color: 'var(--ink-muted)' }}>CORE</span>
+                  <span>Java 21 · Spring · Kafka</span>
+                </div>
+                <div className="id-kv-row">
+                  <span style={{ color: 'var(--ink-muted)' }}>DEGREE</span>
+                  <span>B.Tech CSE · 7.7 CGPA</span>
+                </div>
+                <div className="id-kv-row">
+                  <span style={{ color: 'var(--ink-muted)' }}>BASE</span>
+                  <span>{PROFILE.location}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Smooth Infinite Tech Marquee */}
+      <div className="marquee-wrap" aria-label="Core technology stack">
+        <div className="marquee-track">
+          {[...MARQUEE_STACK, ...MARQUEE_STACK].map((item, idx) => (
+            <span key={idx} className="marquee-item">
+              <span className="marquee-dot" />
+              {item}
+            </span>
+          ))}
         </div>
       </div>
 

@@ -10,9 +10,16 @@ const ALL_WORK = [
   })),
 ];
 
+const CATEGORIES = ['All', 'Backend & Full-Stack', 'Databases & Algorithms', 'ML & 3D'];
+
 const WorkIndex = () => {
+  const [filter, setFilter] = useState('All');
   const [activeId, setActiveId] = useState(ALL_WORK[0].id);
-  const active = ALL_WORK.find((p) => p.id === activeId) || ALL_WORK[0];
+
+  const filtered = filter === 'All' ? ALL_WORK : ALL_WORK.filter((p) => p.category === filter);
+  const active = filtered.find((p) => p.id === activeId) || filtered[0];
+
+  const previewUrl = (active.demoUrl || active.codeUrl).replace(/^https?:\/\//, '');
 
   return (
     <section id="work" className="swiss-section">
@@ -21,24 +28,34 @@ const WorkIndex = () => {
           <div>
             <div className="index-label">01 / Selected Work</div>
             <h2 className="section-title-lg">
-              Interactive <span className="serif">Project</span> Index
+              Interactive <span className="serif">Project</span> Showcase
             </h2>
           </div>
-          <div className="mono" style={{ fontSize: '0.74rem', color: 'var(--ink-muted)' }}>
-            Hover or select any row to inspect architecture &amp; outcome
+
+          <div className="chip-list">
+            {CATEGORIES.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setFilter(cat)}
+                className={filter === cat ? 'btn-ink btn-sm' : 'btn-wire btn-sm'}
+              >
+                {cat}
+              </button>
+            ))}
           </div>
         </div>
 
         <div className="work-layout">
           <div className="project-index-list">
-            {ALL_WORK.map((project) => (
+            {filtered.map((project) => (
               <button
                 key={project.id}
                 type="button"
                 onMouseEnter={() => setActiveId(project.id)}
                 onFocus={() => setActiveId(project.id)}
                 onClick={() => setActiveId(project.id)}
-                className={`project-index-row ${activeId === project.id ? 'active' : ''}`}
+                className={`project-index-row ${active.id === project.id ? 'active' : ''}`}
               >
                 <div style={{ display: 'flex', alignItems: 'baseline', gap: '1rem' }}>
                   <span className="mono" style={{ fontSize: '0.75rem', color: 'var(--ink-muted)' }}>
@@ -54,7 +71,17 @@ const WorkIndex = () => {
           </div>
 
           <article className="preview-stage" aria-live="polite">
-            <div className="preview-media">
+            <div className="browser-chrome">
+              <div className="chrome-dots" aria-hidden="true">
+                <span className="chrome-dot" style={{ background: '#ef4444' }} />
+                <span className="chrome-dot" style={{ background: '#f59e0b' }} />
+                <span className="chrome-dot" style={{ background: '#10b981' }} />
+              </div>
+              <div className="chrome-url">{previewUrl}</div>
+              <span className="mono" style={{ fontSize: '0.68rem', color: 'var(--signal)' }}>LIVE</span>
+            </div>
+
+            <div className="preview-media" key={active.id}>
               <img src={active.image} alt={active.title} />
             </div>
 
@@ -64,7 +91,7 @@ const WorkIndex = () => {
                   <div className="mono" style={{ fontSize: '0.72rem', color: 'var(--signal)' }}>
                     {active.index} · {active.category}
                   </div>
-                  <h3 style={{ fontSize: '1.3rem', fontWeight: 600, marginTop: '0.2rem' }}>{active.title}</h3>
+                  <h3 style={{ fontSize: '1.3rem', fontWeight: 700, marginTop: '0.2rem' }}>{active.title}</h3>
                 </div>
 
                 <div style={{ display: 'flex', gap: '0.5rem' }}>

@@ -4,13 +4,13 @@ const ThemeContext = createContext();
 
 export const ThemeProvider = ({ children }) => {
   const [theme, setTheme] = useState(() => {
-    const saved = localStorage.getItem('swiss_theme');
-    return saved || 'light';
+    const saved = localStorage.getItem('swiss_v2_theme');
+    return saved || 'dark';
   });
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('swiss_theme', theme);
+    localStorage.setItem('swiss_v2_theme', theme);
   }, [theme]);
 
   const toggleTheme = () => {
