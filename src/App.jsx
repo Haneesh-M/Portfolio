@@ -1,14 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import Navbar from './components/Navbar';
-import Footer from './components/Footer';
 import {
   PROFILE,
-  HIGHLIGHTS,
+  ABOUT_PARAGRAPHS,
   EXPERIENCES,
   FEATURED_PROJECTS,
-  MORE_PROJECTS,
-  SKILL_GROUPS,
-  ADDITIONAL_EXPOSURE,
+  ARCHIVE_PROJECTS,
+  SKILL_ROWS,
+  EXPOSURE_NOTE,
   EDUCATION,
   CERTIFICATIONS,
 } from './data/portfolioData';
@@ -18,21 +16,53 @@ import {
   MailIcon,
   FileIcon,
   ExternalIcon,
+  SunIcon,
+  MoonIcon,
+  MenuIcon,
+  CloseIcon,
 } from './components/Icons';
+
+const SECTIONS = [
+  { id: 'about', num: '01', label: 'About' },
+  { id: 'experience', num: '02', label: 'Experience' },
+  { id: 'projects', num: '03', label: 'Projects' },
+  { id: 'stack', num: '04', label: 'Stack' },
+  { id: 'education', num: '05', label: 'Education' },
+];
 
 function App() {
   const [theme, setTheme] = useState(() => {
     if (typeof window !== 'undefined') {
-      return localStorage.getItem('portfolio-theme') || 'light';
+      return localStorage.getItem('haneesh-theme') || 'dark';
     }
-    return 'light';
+    return 'dark';
   });
+  const [active, setActive] = useState('about');
   const [copied, setCopied] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('portfolio-theme', theme);
+    localStorage.setItem('haneesh-theme', theme);
   }, [theme]);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActive(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: '-25% 0px -60% 0px', threshold: 0.05 }
+    );
+    SECTIONS.forEach(({ id }) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, []);
 
   const toggleTheme = () => setTheme((t) => (t === 'dark' ? 'light' : 'dark'));
 
@@ -47,96 +77,177 @@ function App() {
   };
 
   return (
-    <div className="app">
-      <Navbar theme={theme} toggleTheme={toggleTheme} />
+    <div className="page-shell">
+      {/* Mobile sticky bar */}
+      <header className="mobile-topbar">
+        <a href="#top" className="mobile-brand" onClick={() => setMenuOpen(false)}>
+          {PROFILE.name}
+        </a>
+        <div style={{ display: 'flex', gap: 8 }}>
+          <button
+            type="button"
+            className="icon-btn"
+            onClick={toggleTheme}
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+          >
+            {theme === 'dark' ? <SunIcon size={16} /> : <MoonIcon size={16} />}
+          </button>
+          <button
+            type="button"
+            className="icon-btn"
+            onClick={() => setMenuOpen((o) => !o)}
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
+          >
+            {menuOpen ? <CloseIcon size={17} /> : <MenuIcon size={17} />}
+          </button>
+        </div>
+      </header>
 
-      <main>
-        {/* Hero */}
-        <section id="home" className="hero">
-          <div className="container">
-            <div className="hero-badge">
-              <span className="hero-dot" aria-hidden="true" />
-              {PROFILE.availability}
+      {menuOpen && (
+        <nav className="mobile-drawer" aria-label="Mobile navigation">
+          {SECTIONS.map((s) => (
+            <a key={s.id} href={`#${s.id}`} onClick={() => setMenuOpen(false)}>
+              {s.num} — {s.label}
+            </a>
+          ))}
+          <a
+            href={PROFILE.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setMenuOpen(false)}
+          >
+            Resume (PDF) ↗
+          </a>
+        </nav>
+      )}
+
+      <div id="top" className="layout">
+        {/* Sticky Left Rail */}
+        <aside className="rail">
+          <div>
+            <div className="rail-profile">
+              <img src={PROFILE.avatar} alt={PROFILE.name} className="rail-avatar" />
+              <div className="rail-kicker">{PROFILE.subrole}</div>
             </div>
 
-            <h1 className="hero-name">{PROFILE.name}</h1>
-            <p className="hero-role">{PROFILE.role}</p>
-            <p className="hero-tagline">{PROFILE.tagline}</p>
+            <h1 className="rail-name">{PROFILE.name}</h1>
+            <p className="rail-role">{PROFILE.role}</p>
+            <p className="rail-sub">{PROFILE.headline}</p>
 
-            <div className="hero-ctas">
+            <div className="rail-actions">
               <a
                 href={PROFILE.resumeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-primary"
               >
-                <FileIcon size={16} />
-                Download Resume
+                <FileIcon size={14} />
+                Resume
               </a>
+              <a
+                href={`mailto:${PROFILE.email}`}
+                className="btn btn-ghost"
+              >
+                <MailIcon size={14} />
+                Email
+              </a>
+            </div>
+
+            <nav className="rail-nav" aria-label="Section navigation">
+              {SECTIONS.map((s) => (
+                <a
+                  key={s.id}
+                  href={`#${s.id}`}
+                  className={active === s.id ? 'active' : ''}
+                >
+                  <span className="rail-nav-line" aria-hidden="true" />
+                  <span className="rail-nav-num">{s.num}</span>
+                  <span>{s.label}</span>
+                </a>
+              ))}
+            </nav>
+          </div>
+
+          <div className="rail-footer">
+            <div className="social-row">
               <a
                 href={PROFILE.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-secondary"
+                className="icon-btn"
+                aria-label="GitHub"
+                title="GitHub"
               >
                 <GithubIcon size={16} />
-                GitHub
               </a>
               <a
                 href={PROFILE.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-secondary"
+                className="icon-btn"
+                aria-label="LinkedIn"
+                title="LinkedIn"
               >
                 <LinkedinIcon size={16} />
-                LinkedIn
               </a>
-              <a href={`mailto:${PROFILE.email}`} className="btn btn-secondary">
+              <a
+                href={`mailto:${PROFILE.email}`}
+                className="icon-btn"
+                aria-label="Email"
+                title="Email"
+              >
                 <MailIcon size={16} />
-                Email
               </a>
             </div>
 
-            <div className="highlights-grid">
-              {HIGHLIGHTS.map((item) => (
-                <div key={item.label} className="card highlight-card">
-                  <div className="highlight-label">{item.label}</div>
-                  <div className="highlight-value">{item.value}</div>
-                </div>
+            <button
+              type="button"
+              className="icon-btn"
+              onClick={toggleTheme}
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
+            >
+              {theme === 'dark' ? <SunIcon size={16} /> : <MoonIcon size={16} />}
+            </button>
+          </div>
+        </aside>
+
+        {/* Right Editorial Column */}
+        <main className="content">
+          {/* 01 About */}
+          <section id="about">
+            <div className="section-label">
+              <span>01</span> About
+            </div>
+            <div className="about-copy">
+              {ABOUT_PARAGRAPHS.map((p, idx) => (
+                <p key={idx}>{p}</p>
               ))}
             </div>
-          </div>
-        </section>
+          </section>
 
-        {/* Experience */}
-        <section id="experience" className="section">
-          <div className="container">
-            <div className="section-header">
-              <div className="section-eyebrow">Experience</div>
-              <h2 className="section-title">Where I’ve Worked</h2>
+          {/* 02 Experience */}
+          <section id="experience">
+            <div className="section-label">
+              <span>02</span> Experience
             </div>
-
-            <div className="exp-list">
+            <div className="exp-stack">
               {EXPERIENCES.map((exp) => (
-                <article key={exp.company} className="card exp-card">
-                  <div className="exp-top">
-                    <div>
-                      <h3 className="exp-role">{exp.role}</h3>
-                      <div className="exp-company">{exp.company}</div>
-                    </div>
-                    <div className="exp-meta">
-                      <span className="exp-status">{exp.status}</span>
-                      <div>{exp.duration}</div>
-                      <div>{exp.location}</div>
-                    </div>
+                <article key={exp.company} className="exp-item">
+                  <div className="exp-header">
+                    <h2 className="exp-company">{exp.company}</h2>
+                    <span className="exp-date">{exp.duration}</span>
                   </div>
-                  <p className="exp-summary">{exp.summary}</p>
+                  <div className="exp-role-line">
+                    {exp.role} · {exp.location}
+                  </div>
                   <ul className="exp-bullets">
                     {exp.bullets.map((b, i) => (
                       <li key={i}>{b}</li>
                     ))}
                   </ul>
-                  <div className="tag-row">
+                  <div className="tag-list">
                     {exp.tech.map((t) => (
                       <span key={t} className="tag">
                         {t}
@@ -146,137 +257,118 @@ function App() {
                 </article>
               ))}
             </div>
-          </div>
-        </section>
+          </section>
 
-        {/* Featured Projects */}
-        <section id="projects" className="section">
-          <div className="container">
-            <div className="section-header">
-              <div className="section-eyebrow">Selected Work</div>
-              <h2 className="section-title">Featured Projects</h2>
-              <p className="section-subtitle">
-                Four backend and full-stack projects structured around the problem, engineering
-                approach, stack, and measurable outcome.
-              </p>
+          {/* 03 Projects */}
+          <section id="projects">
+            <div className="section-label">
+              <span>03</span> Selected Projects
             </div>
-
-            <div className="projects-grid">
+            <div className="project-stack">
               {FEATURED_PROJECTS.map((project) => (
-                <article key={project.id} className="card project-card">
+                <article key={project.index} className="project-card">
                   <div className="project-media">
                     {project.image ? (
                       <img src={project.image} alt={project.imageAlt} loading="lazy" />
                     ) : (
-                      <div className="diagram-panel">
-                        <div className="diagram-title">{project.diagramTitle}</div>
-                        <div className="diagram-steps">
-                          {project.diagramSteps.map((step) => (
-                            <div key={step.label} className="diagram-node">
-                              <div className="diagram-node-label">{step.label}</div>
-                              <div className="diagram-node-detail">{step.detail}</div>
-                            </div>
-                          ))}
+                      <div className="schematic">
+                        <div className="schematic-inner">
+                          <div className="schematic-head">{project.schematic.title}</div>
+                          <div className="schematic-grid">
+                            {project.schematic.nodes.map((node) => (
+                              <div key={node.k} className="schematic-node">
+                                <div className="schematic-k">{node.k}</div>
+                                <div className="schematic-v">{node.v}</div>
+                              </div>
+                            ))}
+                          </div>
+                          <div className="schematic-note">{project.schematic.note}</div>
                         </div>
-                        <div className="diagram-note">{project.diagramNote}</div>
                       </div>
                     )}
                   </div>
 
                   <div className="project-body">
-                    <div className="project-meta-row">
+                    <div className="project-top">
+                      <h3 className="project-title">
+                        <span className="project-index">{project.index}</span>
+                        {project.title}
+                      </h3>
                       <span className="project-cat">{project.category}</span>
-                      <span className="project-badge">{project.featuredTag}</span>
                     </div>
 
-                    <h3 className="project-title">{project.title}</h3>
-
-                    <div className="case-study">
+                    <div className="project-details">
                       <p>
                         <strong>Problem:</strong> {project.problem}
                       </p>
                       <p>
-                        <strong>What I did:</strong> {project.whatIDid}
+                        <strong>Engineering:</strong> {project.engineering}
                       </p>
                       <p>
-                        <strong>Result:</strong> {project.result}
+                        <strong>Outcome:</strong> {project.outcome}
                       </p>
                     </div>
 
-                    <div className="tag-row">
-                      {project.tech.map((t) => (
-                        <span key={t} className="tag">
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-
-                    <div className="project-links">
-                      <a
-                        href={project.codeUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn btn-secondary btn-sm"
-                      >
-                        <GithubIcon size={14} />
-                        Code
-                      </a>
-                      {project.demoUrl && (
+                    <div className="project-footer">
+                      <div className="tag-list" style={{ marginTop: 0 }}>
+                        {project.tech.map((t) => (
+                          <span key={t} className="tag tag-neutral">
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                      <div className="project-actions">
                         <a
-                          href={project.demoUrl}
+                          href={project.codeUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="btn btn-primary btn-sm"
+                          className="btn btn-ghost btn-sm"
                         >
-                          <ExternalIcon size={13} />
-                          {project.demoLabel}
+                          <GithubIcon size={13} />
+                          Code
                         </a>
-                      )}
+                        {project.demoUrl && (
+                          <a
+                            href={project.demoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn btn-primary btn-sm"
+                          >
+                            <ExternalIcon size={12} />
+                            {project.demoLabel}
+                          </a>
+                        )}
+                      </div>
                     </div>
                   </div>
                 </article>
               ))}
             </div>
 
-            <div className="card more-projects">
-              <strong>Other repositories:</strong>
-              <div className="more-list">
-                {MORE_PROJECTS.map((p) => (
-                  <span key={p.title} className="more-item">
-                    <a href={p.url} target="_blank" rel="noopener noreferrer">
-                      {p.title}
-                    </a>{' '}
-                    ({p.tech})
-                  </span>
-                ))}
-                <span className="more-item">
-                  <a href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer">
-                    All repos on GitHub →
-                  </a>
-                </span>
-              </div>
+            <div className="archive-bar">
+              <span>Archive:</span>
+              {ARCHIVE_PROJECTS.map((item) => (
+                <a key={item.title} href={item.url} target="_blank" rel="noopener noreferrer">
+                  {item.title} ({item.stack})
+                </a>
+              ))}
+              <a href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer">
+                All repositories →
+              </a>
             </div>
-          </div>
-        </section>
+          </section>
 
-        {/* Skills */}
-        <section id="skills" className="section">
-          <div className="container">
-            <div className="section-header">
-              <div className="section-eyebrow">Technical Skills</div>
-              <h2 className="section-title">Core Engineering Stack</h2>
-              <p className="section-subtitle">
-                Focused on technologies I use regularly and can defend in code and architecture
-                interviews.
-              </p>
+          {/* 04 Stack */}
+          <section id="stack">
+            <div className="section-label">
+              <span>04</span> Core Stack
             </div>
-
-            <div className="skills-grid">
-              {SKILL_GROUPS.map((group) => (
-                <div key={group.title} className="card skill-group">
-                  <h3>{group.title}</h3>
-                  <div className="tag-row" style={{ marginTop: 0 }}>
-                    {group.items.map((item) => (
+            <div className="skill-table">
+              {SKILL_ROWS.map((row) => (
+                <div key={row.label} className="skill-row">
+                  <div className="skill-key">{row.label}</div>
+                  <div className="tag-list" style={{ marginTop: 0 }}>
+                    {row.items.map((item) => (
                       <span key={item} className="tag">
                         {item}
                       </span>
@@ -285,102 +377,81 @@ function App() {
                 </div>
               ))}
             </div>
-            <p className="skills-footnote">{ADDITIONAL_EXPOSURE}</p>
-          </div>
-        </section>
+            <p className="skill-note">{EXPOSURE_NOTE}</p>
+          </section>
 
-        {/* Education & Certifications */}
-        <section id="education" className="section">
-          <div className="container">
-            <div className="section-header">
-              <div className="section-eyebrow">Background</div>
-              <h2 className="section-title">Education &amp; Certifications</h2>
+          {/* 05 Education & Certifications */}
+          <section id="education">
+            <div className="section-label">
+              <span>05</span> Education &amp; Certifications
+            </div>
+            <div className="edu-card">
+              <div className="exp-header">
+                <h3 className="exp-company">{EDUCATION.school}</h3>
+                <span className="exp-date">{EDUCATION.duration}</span>
+              </div>
+              <div className="exp-role-line">{EDUCATION.degree}</div>
+              <div className="edu-meta">
+                {EDUCATION.location} · {EDUCATION.cgpa}
+              </div>
+              <p className="edu-coursework">{EDUCATION.coursework}</p>
             </div>
 
-            <div className="edu-grid">
-              <div className="card edu-card">
-                <h3 className="exp-role">{EDUCATION.institution}</h3>
-                <div className="exp-company">{EDUCATION.degree}</div>
-                <p style={{ fontSize: '0.88rem', color: 'var(--text-subtle)', marginTop: 6 }}>
-                  {EDUCATION.duration} · {EDUCATION.location}
-                </p>
-                <span className="edu-cgpa">CGPA: {EDUCATION.cgpa}</span>
-                <div className="tag-row">
-                  {EDUCATION.coursework.map((c) => (
-                    <span key={c} className="tag">
-                      {c}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="card cert-card">
-                <h3 className="exp-role">Verified Certifications</h3>
-                <ul className="cert-list">
-                  {CERTIFICATIONS.map((cert) => (
-                    <li key={cert.title} className="cert-item">
-                      <div>
-                        <div className="cert-name">{cert.title}</div>
-                        <div className="cert-issuer">{cert.issuer}</div>
-                      </div>
-                      <a
-                        href={cert.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="cert-link"
-                      >
-                        View →
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Contact */}
-        <section id="contact" className="section">
-          <div className="container">
-            <div className="card contact-card">
-              <div className="contact-copy">
-                <h2>Let’s talk about SDE roles</h2>
-                <p>
-                  Available for Backend, Full-Stack, and SDE-1 opportunities with a 15-day notice
-                  period. Email or LinkedIn is the fastest way to reach me.
-                </p>
-                <div className="contact-meta">
-                  {PROFILE.location} ·{' '}
-                  <a href={PROFILE.phoneHref} style={{ color: 'var(--accent)' }}>
-                    {PROFILE.phone}
+            <div className="cert-list">
+              {CERTIFICATIONS.map((c) => (
+                <div key={c.title} className="cert-row">
+                  <div>
+                    <strong>{c.title}</strong>
+                    <span className="cert-issuer">{c.issuer}</span>
+                  </div>
+                  <a
+                    href={c.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="cert-link"
+                  >
+                    Certificate ↗
                   </a>
                 </div>
-              </div>
+              ))}
+            </div>
+          </section>
 
-              <div className="contact-actions">
+          {/* Contact */}
+          <section id="contact">
+            <div className="contact-box">
+              <h3>Let’s build something reliable.</h3>
+              <p>
+                Interested in backend engineering, distributed systems, or full-stack software
+                opportunities. Email or LinkedIn is the fastest way to reach me.
+              </p>
+              <div className="rail-actions">
                 <a href={`mailto:${PROFILE.email}`} className="btn btn-primary">
-                  <MailIcon size={16} />
-                  Send Email
+                  <MailIcon size={14} />
+                  {PROFILE.email}
                 </a>
-                <button type="button" className="btn btn-secondary" onClick={handleCopyEmail}>
-                  {copied ? 'Copied!' : 'Copy Email'}
+                <button type="button" className="btn btn-ghost" onClick={handleCopyEmail}>
+                  {copied ? 'Copied!' : 'Copy email'}
                 </button>
                 <a
                   href={PROFILE.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn btn-secondary"
+                  className="btn btn-ghost"
                 >
-                  <LinkedinIcon size={16} />
+                  <LinkedinIcon size={14} />
                   LinkedIn
                 </a>
               </div>
             </div>
-          </div>
-        </section>
-      </main>
+          </section>
 
-      <Footer />
+          <footer className="site-footer">
+            <span>© 2026 {PROFILE.name}</span>
+            <span>React · Vite · Editorial SDE Portfolio</span>
+          </footer>
+        </main>
+      </div>
     </div>
   );
 }
