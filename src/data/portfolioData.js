@@ -7,7 +7,7 @@ export const PROFILE = {
   role: 'Software Engineer',
   subrole: 'Backend & Full-Stack Systems',
   headline:
-    'I build reliable backend services, event-driven pipelines, and clean web interfaces—primarily with Java, Spring Boot, Kafka, PostgreSQL, and React.',
+    'I build reliable backend microservices, event-driven Kafka pipelines, real-time WebSocket systems, and clean React/Next.js interfaces—primarily with Java 21, Spring Boot 3, PostgreSQL, and Redis.',
   location: 'India',
   email: 'haneeshmarkapudi4@gmail.com',
   resumeUrl: '/resume.pdf',
@@ -17,8 +17,8 @@ export const PROFILE = {
 };
 
 export const ABOUT_PARAGRAPHS = [
-  'I am a Computer Science graduate (B.Tech, Amrita School of Engineering, 2026) focused on designing dependable backend systems and end-to-end web software. My work centers on clear API contracts, fault-tolerant asynchronous processing, relational data modeling, and thorough automated testing.',
-  'Currently at Credresolve, I engineer multi-tenant Spring Boot microservices, Apache Kafka pipelines, Redis-backed rate limiting, and React/Next.js interfaces powering high-throughput voice, WhatsApp, and SMS communication workflows.',
+  'I am a Computer Science graduate (B.Tech, Amrita School of Engineering, 2026) focused on designing dependable backend systems and end-to-end web software. My work centers on clean API contracts, fault-tolerant asynchronous processing, relational & analytical data modeling, and thorough automated testing.',
+  'At Credresolve, I work across 8 microservices (Java 21 / Spring Boot 3 & Next.js / TypeScript) powering a multi-tenant CPaaS, cloud dialer, and CRM platform—shipping 700+ non-merge commits, real-time WebSocket chat, Kafka bulk pipelines, ClickHouse analytics, AWS S3 workflows, and 100+ unit test files.',
 ];
 
 export const EXPERIENCES = [
@@ -28,13 +28,14 @@ export const EXPERIENCES = [
     location: 'Gurugram, India',
     duration: 'Feb 2026 — Present',
     bullets: [
-      'Build and maintain Spring Boot microservices (communication, workflow orchestration, identity) for a multi-tenant platform spanning IVR, WhatsApp, SMS, and voicebot channels—600+ REST APIs with OpenAPI docs and a 200+ file JUnit/Mockito test suite.',
-      'Engineered Kafka pipelines (40+ consumers, up to 20 concurrent threads) for campaign execution, callbacks, bulk lead ingestion, and vendor webhooks with retries and failure queues.',
-      'Implemented a Redis token-bucket rate limiter with backoff and Spring Retry (5 retries) enforcing a 700 calls/min vendor cap to protect telecom providers during peak dispatch.',
-      'Designed schema-per-tenant PostgreSQL with Flyway migrations, JSONB payloads, Hibernate batching, tuned HikariCP pools, and Caffeine + Redis caching with jittered TTLs.',
-      'Built an analytics routing layer across PostgreSQL and ClickHouse (Strategy pattern) protected by Resilience4j circuit breakers, alongside Next.js/React/TypeScript features (WebRTC softphone, workflow builder, AG Grid).',
+      'Built real-time two-way WhatsApp live chat end-to-end across Spring Boot, Spring Cloud Gateway (WebFlux), and Next.js using WebSockets with secured upgrade auth (JWT subprotocol + query fallback), cursor pagination, 24-hour care window enforcement, and a multi-vendor Factory/Strategy abstraction.',
+      'Engineered an asynchronous Kafka bulk template upload pipeline using CSV streaming and JdbcTemplate batch inserts, alongside a Next.js history dashboard with CSV error export.',
+      'Integrated 10+ omnichannel CPaaS, telephony, and AI voice providers across WhatsApp, SMS, RCS, Email, IVR, VoiceBot, and Cloud Dialers with multi-account tenant routing and normalized webhook ingestion.',
+      'Refactored client webhook delivery into a config-driven callback framework (Strategy + Factory) with dynamic payload rendering and pluggable auth providers (API Key, Bearer, Dynamic Token, NoAuth), plus a Kafka-driven SFTP transfer pipeline (JSch / PEM key auth) and unified AWS S3 recording uploads with presigned URLs.',
+      'Built dialer & agent analytics using ClickHouse Materialized Views (with PostgreSQL staging fallback), Redis-backed live session/beacon logout tracking, automated Kafka call-completion schedulers, and Prometheus/Grafana observability.',
+      'Authored 100+ new unit test files (JUnit/Mockito) and 49+ Flyway/SQL migrations across core services, tuning composite indexes and cursor-based pagination.',
     ],
-    tech: ['Java 21', 'Spring Boot', 'Kafka', 'PostgreSQL', 'Redis', 'Next.js', 'Docker'],
+    tech: ['Java 21', 'Spring Boot 3', 'Kafka', 'WebSockets', 'PostgreSQL', 'ClickHouse', 'Redis', 'AWS S3', 'Next.js'],
   },
   {
     company: 'SmartInternz',
@@ -154,24 +155,24 @@ export const ARCHIVE_PROJECTS = [
 export const SKILL_ROWS = [
   {
     label: 'Languages',
-    items: ['Java (Java 21)', 'SQL', 'TypeScript', 'JavaScript', 'Python', 'C++'],
+    items: ['Java (17/21)', 'TypeScript', 'JavaScript', 'SQL', 'Python', 'C++'],
   },
   {
     label: 'Backend & Messaging',
-    items: ['Spring Boot', 'Spring Security', 'REST APIs', 'JPA / Hibernate', 'Apache Kafka', 'Node.js', 'Express.js'],
+    items: ['Spring Boot 3', 'REST APIs', 'WebSockets', 'Apache Kafka', 'Spring Cloud Gateway', 'JPA / Hibernate', 'JdbcTemplate', 'Flyway'],
   },
   {
-    label: 'Data & Caching',
-    items: ['PostgreSQL', 'Redis', 'MySQL', 'MongoDB', 'SQLite', 'Flyway'],
+    label: 'Data & Cloud',
+    items: ['PostgreSQL', 'ClickHouse', 'Redis', 'AWS S3', 'MySQL', 'MongoDB'],
   },
   {
-    label: 'Frontend & Tooling',
-    items: ['React.js', 'Next.js', 'Tailwind CSS', 'Docker', 'GitHub Actions', 'JUnit', 'Mockito', 'Git'],
+    label: 'Frontend & Testing',
+    items: ['Next.js', 'React', 'Tailwind CSS', 'Docker', 'Prometheus / Grafana', 'JUnit', 'Mockito', 'Git'],
   },
 ];
 
 export const EXPOSURE_NOTE =
-  'Additional production exposure: ClickHouse, Resilience4j, Spring Retry, Caffeine, WebFlux, Quartz, Micrometer / Prometheus, HashiCorp Vault, TanStack Query, AG Grid, SIP.js.';
+  'Also used in production: Spring Security, Spring Retry, Resilience4j, Caffeine, Quartz, JSch (SFTP), OpenTelemetry / Micrometer, HashiCorp Vault, TanStack Query, React Flow, AG Grid, Metabase.';
 
 export const EDUCATION = {
   school: 'Amrita School of Engineering, Coimbatore',
