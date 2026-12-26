@@ -37,7 +37,7 @@ const ContactSection = () => {
         <div className="section-kicker">05 // Contact</div>
         <h2 className="section-heading">Let&apos;s Build Something Reliable</h2>
         <p className="section-lead">
-          Open to Software Engineer (Backend &amp; Full-Stack) roles, system architecture discussions, and engineering collaborations.
+          Reach out for system architecture discussions, engineering collaborations, or technical inquiries.
         </p>
 
         <div className="contact-bento-grid">
@@ -94,11 +94,6 @@ const ContactSection = () => {
 
           <div className="bento-card" style={{ padding: '1.65rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '1.25rem' }}>
             <div>
-              <div className="status-pill" style={{ marginBottom: '1rem' }}>
-                <span className="pulse-dot" />
-                <span>Available for SDE Opportunities</span>
-              </div>
-
               <h3 style={{ fontSize: '1.1rem', fontWeight: 700 }}>Direct Channels</h3>
               <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', marginTop: '0.4rem' }}>
                 Prefer a quick email or checking my code directly? Use any of the links below.
