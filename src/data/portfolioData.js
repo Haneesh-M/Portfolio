@@ -1,14 +1,23 @@
-import expenseScreenshot from '../images/Expense Sharing.png';
-import socialAppScreenshot from '../images/social-app-preview.jpg';
 import avatarImg from '../images/Navbar-Haneesh.jpg';
+import smartinternzLogo from '../images/smartinternz.png';
+import taskLedgerImg from '../images/Split Ledger.png';
+import expenseScreenshot from '../images/Expense Sharing.png';
+import socialAppScreenshot from '../images/Social-App.png';
+import floraDistImg from '../images/Flora Distribution.png';
+import droneImg from '../images/Drone.png';
+import helmetDetImg from '../images/helmet detection.jpg';
+import arvrImg from '../images/ARVR.png';
+import hotelMgmtImg from '../images/Hotel management.png';
 
 export const PROFILE = {
   name: 'Markapudi Haneesh',
+  shortName: 'Haneesh',
   role: 'Software Engineer',
   subrole: 'Backend & Full-Stack Systems',
+  company: 'Credresolve',
+  location: 'Gurugram, India',
   headline:
-    'I build reliable backend microservices, event-driven Kafka pipelines, real-time WebSocket systems, and clean React/Next.js interfaces—primarily with Java 21, Spring Boot 3, PostgreSQL, and Redis.',
-  location: 'India',
+    'I engineer reliable backend microservices, event-driven Kafka pipelines, real-time WebSocket systems, and clean React/Next.js interfaces—primarily with Java 21, Spring Boot 3, PostgreSQL, and Redis.',
   email: 'haneeshmarkapudi4@gmail.com',
   resumeUrl: '/resume.pdf',
   githubUrl: 'https://github.com/Haneesh-M',
@@ -16,35 +25,123 @@ export const PROFILE = {
   avatar: avatarImg,
 };
 
-export const ABOUT_PARAGRAPHS = [
-  'I am a Computer Science graduate (B.Tech, Amrita School of Engineering, 2026) focused on designing dependable backend systems and end-to-end web software. My work centers on clean API contracts, fault-tolerant asynchronous processing, relational & analytical data modeling, and thorough automated testing.',
-  'At Credresolve, I work across 8 microservices (Java 21 / Spring Boot 3 & Next.js / TypeScript) powering a multi-tenant CPaaS, cloud dialer, and CRM platform—shipping 700+ non-merge commits, real-time WebSocket chat, Kafka bulk pipelines, ClickHouse analytics, AWS S3 workflows, and 100+ unit test files.',
+export const IMPACT_METRICS = [
+  { value: '700+', label: 'Production Commits', detail: 'Non-merge commits across 8 services' },
+  { value: '8', label: 'Microservices', detail: 'Java 21 / Spring Boot 3 & Next.js' },
+  { value: '100+', label: 'Unit Test Files', detail: 'JUnit 5 & Mockito test suites' },
+  { value: '49+', label: 'DB Migrations', detail: 'Flyway & PostgreSQL schema tuning' },
+];
+
+export const TERMINAL_TABS = [
+  {
+    id: 'profile',
+    filename: 'engineer.json',
+    lines: [
+      { key: '"name"', value: '"Markapudi Haneesh"' },
+      { key: '"role"', value: '"Software Engineer (Backend & Full-Stack)"' },
+      { key: '"company"', value: '"Credresolve · Gurugram"' },
+      { key: '"education"', value: '"B.Tech CSE, Amrita (2026) · 7.7 CGPA"' },
+      { key: '"core_stack"', value: '["Java 21", "Spring Boot 3", "Kafka", "PostgreSQL", "Redis", "Next.js"]' },
+    ],
+  },
+  {
+    id: 'systems',
+    filename: 'architecture.yml',
+    lines: [
+      { key: 'gateway', value: 'Spring Cloud Gateway (WebFlux + JWT WebSocket)' },
+      { key: 'streaming', value: 'Apache Kafka (Bulk CSV + Call Completion)' },
+      { key: 'storage', value: 'PostgreSQL + Redis + ClickHouse MVs + AWS S3' },
+      { key: 'integrations', value: '10+ CPaaS, Telephony & AI Voice Providers' },
+      { key: 'observability', value: 'Prometheus · Grafana · OpenTelemetry' },
+    ],
+  },
+  {
+    id: 'metrics',
+    filename: 'impact.log',
+    lines: [
+      { key: '[prod]', value: '700+ non-merge commits across 8 microservices' },
+      { key: '[tests]', value: '100+ JUnit/Mockito unit test files authored' },
+      { key: '[schema]', value: '49+ Flyway migrations & composite index tuning' },
+      { key: '[apis]', value: '60+ REST endpoints & config-driven webhooks' },
+      { key: '[status]', value: '200 OK · Open to SDE opportunities' },
+    ],
+  },
 ];
 
 export const EXPERIENCES = [
   {
+    id: 'credresolve',
     company: 'Credresolve',
     role: 'Software Engineer — Backend & Full Stack',
     location: 'Gurugram, India',
     duration: 'Feb 2026 — Present',
-    bullets: [
-      'Built real-time two-way WhatsApp live chat end-to-end across Spring Boot, Spring Cloud Gateway (WebFlux), and Next.js using WebSockets with secured upgrade auth (JWT subprotocol + query fallback), cursor pagination, 24-hour care window enforcement, and a multi-vendor Factory/Strategy abstraction.',
-      'Engineered an asynchronous Kafka bulk template upload pipeline using CSV streaming and JdbcTemplate batch inserts, alongside a Next.js history dashboard with CSV error export.',
-      'Integrated 10+ omnichannel CPaaS, telephony, and AI voice providers across WhatsApp, SMS, RCS, Email, IVR, VoiceBot, and Cloud Dialers with multi-account tenant routing and normalized webhook ingestion.',
-      'Refactored client webhook delivery into a config-driven callback framework (Strategy + Factory) with dynamic payload rendering and pluggable auth providers (API Key, Bearer, Dynamic Token, NoAuth), plus a Kafka-driven SFTP transfer pipeline (JSch / PEM key auth) and unified AWS S3 recording uploads with presigned URLs.',
-      'Built dialer & agent analytics using ClickHouse Materialized Views (with PostgreSQL staging fallback), Redis-backed live session/beacon logout tracking, automated Kafka call-completion schedulers, and Prometheus/Grafana observability.',
-      'Authored 100+ new unit test files (JUnit/Mockito) and 49+ Flyway/SQL migrations across core services, tuning composite indexes and cursor-based pagination.',
+    badge: 'Current',
+    logo: null,
+    summary:
+      'Building a multi-tenant CPaaS, cloud dialer, and CRM platform across 8 Java 21 / Spring Boot 3 and Next.js / TypeScript microservices.',
+    highlights: [
+      {
+        domain: 'Real-Time & Kafka',
+        title: 'Two-Way WhatsApp Live Chat (WebSockets)',
+        detail:
+          'Built end-to-end across Spring Boot, Spring Cloud Gateway (WebFlux), and Next.js with secured upgrade auth (JWT subprotocol + query fallback), cursor pagination, 24-hour care window enforcement, and a multi-vendor Factory/Strategy abstraction.',
+      },
+      {
+        domain: 'Real-Time & Kafka',
+        title: 'Async Kafka Bulk Template Pipeline',
+        detail:
+          'Engineered an asynchronous Kafka bulk template upload pipeline using CSV streaming and JdbcTemplate batch inserts, paired with a Next.js history dashboard and CSV error export.',
+      },
+      {
+        domain: 'Integrations & Cloud',
+        title: '10+ Omnichannel CPaaS & AI Voice Providers',
+        detail:
+          'Integrated providers across WhatsApp, SMS, RCS, Email, IVR, VoiceBot, and Cloud Dialers with multi-account tenant routing and normalized webhook ingestion.',
+      },
+      {
+        domain: 'Integrations & Cloud',
+        title: 'Config-Driven Webhooks, SFTP & AWS S3',
+        detail:
+          'Refactored client webhook delivery into a Strategy + Factory framework with dynamic payload rendering and pluggable auth (API Key, Bearer, Dynamic Token, NoAuth), plus Kafka-driven SFTP transfers (JSch / PEM) and unified S3 presigned recording uploads.',
+      },
+      {
+        domain: 'Analytics & Testing',
+        title: 'ClickHouse Analytics & Redis Session Tracking',
+        detail:
+          'Built dialer & agent analytics using ClickHouse Materialized Views (with PostgreSQL staging fallback), Redis-backed live session/beacon logout tracking, automated Kafka call-completion schedulers, and Prometheus/Grafana observability.',
+      },
+      {
+        domain: 'Analytics & Testing',
+        title: '100+ Unit Test Files & 49+ Flyway Migrations',
+        detail:
+          'Authored 100+ JUnit/Mockito unit test files and 49+ Flyway/SQL migrations across core services, tuning composite indexes and cursor-based pagination.',
+      },
     ],
-    tech: ['Java 21', 'Spring Boot 3', 'Kafka', 'WebSockets', 'PostgreSQL', 'Redis', 'AWS S3', 'Next.js'],
+    tech: ['Java 21', 'Spring Boot 3', 'Kafka', 'WebSockets', 'PostgreSQL', 'Redis', 'ClickHouse', 'AWS S3', 'Next.js'],
   },
   {
+    id: 'smartinternz',
     company: 'SmartInternz',
     role: 'Full Stack Developer Intern',
     location: 'Remote',
     duration: 'May — Jul 2025',
-    bullets: [
-      'Built a full-stack social media platform with profiles, media uploads, stories, and a dynamic feed using React.js, Node.js, Express.js, and MongoDB.',
-      'Implemented JWT authentication, real-time messaging with Socket.io, and media storage via Multer and GridFS.',
+    badge: 'Completed',
+    logo: smartinternzLogo,
+    summary:
+      'Engineered a full-stack MERN social platform with real-time Socket.io messaging and GridFS media storage.',
+    highlights: [
+      {
+        domain: 'Full-Stack',
+        title: 'MERN Social Platform',
+        detail:
+          'Built profiles, media uploads, stories, and a dynamic feed using React.js, Node.js, Express.js, and MongoDB.',
+      },
+      {
+        domain: 'Real-Time & Auth',
+        title: 'JWT Security & Socket.io Messaging',
+        detail:
+          'Implemented JWT authentication, bidirectional real-time chat with Socket.io, and media pipelines via Multer and GridFS.',
+      },
     ],
     tech: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Socket.io', 'JWT'],
   },
@@ -52,136 +149,176 @@ export const EXPERIENCES = [
 
 export const FEATURED_PROJECTS = [
   {
+    id: 'task-ledger',
     index: '01',
     title: 'Task Ledger',
-    category: 'Full-Stack · Java / Spring Boot',
+    category: 'Backend & Full-Stack',
+    tagline: 'Productivity & Task-Linked Expense Platform',
     problem:
       'Tracking project execution and task-linked expenses in separate tools obscures project budgets and slows delivery reviews.',
     engineering:
       'Architected a full-stack platform with React 18, TypeScript, and Spring Boot 3.x following a Controller–Service–Repository layout across 5+ REST API modules. Added JWT auth with BCrypt hashing, DTO validation, password reset, and Dockerized backend packaging.',
-    outcome:
-      'Modular, containerized Spring Boot + PostgreSQL service paired with a live deployed frontend.',
-    tech: ['React 18', 'TypeScript', 'Spring Boot', 'PostgreSQL', 'JWT', 'Docker'],
-    image: null,
-    schematic: {
-      title: 'REQUEST FLOW · SPRING BOOT 3.x',
-      nodes: [
-        { k: '01 CLIENT', v: 'React 18 + TS' },
-        { k: '02 AUTH', v: 'JWT · BCrypt · DTO' },
-        { k: '03 SERVICE', v: '5+ REST Modules' },
-        { k: '04 DATA', v: 'PostgreSQL · Docker' },
-      ],
-      note: 'Architecture schematic — live demo opens on sign-in screen.',
-    },
+    outcome: 'Modular, containerized Spring Boot + PostgreSQL service paired with a live deployed frontend.',
+    tech: ['React 18', 'TypeScript', 'Spring Boot 3', 'PostgreSQL', 'JWT', 'Docker'],
+    image: taskLedgerImg,
     demoUrl: 'https://task-ledger485.vercel.app/login',
     demoLabel: 'Live Demo',
     codeUrl: 'https://github.com/Haneesh-M/Task-Ledger',
   },
   {
+    id: 'expense-sharing',
     index: '02',
     title: 'Expense Sharing Application',
-    category: 'Full-Stack · Algorithms & ACID',
+    category: 'Backend & Full-Stack',
+    tagline: 'ACID Ledger & Graph Debt Simplification',
     problem:
       'Group expense trackers suffer from floating-point rounding drift and generate excessive peer-to-peer repayments.',
     engineering:
       'Built a React, Node.js, Express.js, and SQLite application supporting 3 split strategies across 6+ REST endpoints. Enforced integer arithmetic inside ACID transactions and implemented a graph-based debt simplification algorithm.',
-    outcome:
-      'Zero floating-point rounding errors and minimized total settlement transfers per group.',
-    tech: ['React.js', 'Node.js', 'Express.js', 'SQLite', 'Algorithms'],
+    outcome: 'Zero floating-point rounding errors and minimized total settlement transfers per group.',
+    tech: ['React.js', 'Node.js', 'Express.js', 'SQLite', 'Graph Algorithms'],
     image: expenseScreenshot,
-    imageAlt: 'Expense Sharing Application group ledger interface',
     demoUrl: 'https://expense-sharing-application-two.vercel.app/',
     demoLabel: 'Live Demo',
     codeUrl: 'https://github.com/Haneesh-M/Expense-Sharing-Application',
   },
   {
+    id: 'social-media-app',
     index: '03',
     title: 'Social Media App',
-    category: 'Full-Stack · Real-Time Systems',
+    category: 'Backend & Full-Stack',
+    tagline: 'Real-Time Community Feed & Socket.io Chat',
     problem:
       'Building a responsive community app that combines authenticated content feeds, media uploads, and low-latency chat.',
     engineering:
       'Developed on the MERN stack during the SmartInternz internship with JWT-secured APIs, Multer and GridFS media storage, dynamic posts and stories, and bidirectional Socket.io messaging.',
-    outcome:
-      'End-to-end authenticated feed, media pipeline, and real-time messaging shipped cleanly.',
+    outcome: 'End-to-end authenticated feed, media pipeline, and real-time messaging shipped cleanly.',
     tech: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Socket.io', 'JWT'],
     image: socialAppScreenshot,
-    imageAlt: 'Social Media App feed and user profile screenshot',
     demoUrl: 'https://drive.google.com/file/d/1NAJUWKlISWn1HISJHt1iStsJ0IJCkwZ7/view?usp=drive_link',
     demoLabel: 'Demo Video',
     codeUrl: 'https://github.com/Haneesh-M/Social-Media-App',
   },
   {
+    id: 'flora-distribution',
     index: '04',
     title: 'Flora Distribution System',
-    category: 'Database Engineering · SQL Tuning',
+    category: 'Databases & Algorithms',
+    tagline: '3NF Relational Schema & SQL Query Tuning',
     problem:
       'Unnormalized flat records for 1,000+ Himalayan plant species caused duplication and sluggish multi-criteria queries.',
     engineering:
       'Modeled a 3NF normalized MySQL schema with foreign-key constraints and composite indexes, paired with PHP CRUD workflows, and refactored slow JOINs and aggregations.',
-    outcome:
-      'Tracks 1,000+ structured records while reducing query execution time by ~40%.',
+    outcome: 'Tracks 1,000+ structured records while reducing query execution time by ~40%.',
     tech: ['MySQL', '3NF Schema', 'SQL Optimization', 'PHP'],
-    image: null,
-    schematic: {
-      title: 'NORMALIZED SCHEMA · MYSQL (3NF)',
-      nodes: [
-        { k: 'ENTITY A', v: 'Species (PK · Taxa)' },
-        { k: 'ENTITY B', v: 'Habitats & Elevation' },
-        { k: 'JOIN TABLE', v: 'Indexed Distribution' },
-        { k: 'BENCHMARK', v: '1000+ rows · ~40% faster' },
-      ],
-      note: 'Schema overview diagram.',
-    },
+    image: floraDistImg,
     demoUrl: null,
     demoLabel: null,
     codeUrl: 'https://github.com/Haneesh-M/Flora-Distribition',
   },
 ];
 
-export const ARCHIVE_PROJECTS = [
+export const MORE_PROJECTS = [
   {
+    id: 'drone-sim',
     title: 'Drone Pathfinding Simulation',
-    stack: 'Python · Dijkstra · 3D',
-    url: 'https://github.com/Haneesh-M/Drone-Simulation',
+    category: 'Databases & Algorithms',
+    description:
+      "Python-based 3D drone simulator leveraging graph structures and Dijkstra's algorithm for real-time shortest-path navigation and obstacle avoidance.",
+    metric: 'Real-time 3D Dijkstra',
+    tech: ['Python', 'Dijkstra', '3D Graphs'],
+    image: droneImg,
+    codeUrl: 'https://github.com/Haneesh-M/Drone-Simulation',
+    demoUrl: null,
   },
   {
+    id: 'helmet-detection',
+    title: 'Helmet Detection System',
+    category: 'ML & 3D',
+    description:
+      'Two-stage computer vision pipeline trained on 5,000+ workplace images using OpenCV segmentation, edge detection, and classification.',
+    metric: '5,000+ images trained',
+    tech: ['Python', 'OpenCV', 'ML', 'Streamlit'],
+    image: helmetDetImg,
+    codeUrl: 'https://github.com/Haneesh-M',
+    demoUrl: null,
+  },
+  {
+    id: 'arvr-bowling',
+    title: 'AR/VR Bowling Game',
+    category: 'ML & 3D',
+    description:
+      'Immersive Unity & C# VR bowling simulation with physics-driven ball/pin dynamics and interactive lane mechanics.',
+    metric: '3D Physics Simulation',
+    tech: ['Unity', 'C#', 'VR Physics'],
+    image: arvrImg,
+    codeUrl: 'https://github.com/Haneesh-M',
+    demoUrl: 'https://www.youtube.com/shorts/Rg_eR9xKZS4',
+  },
+  {
+    id: 'hotel-mgmt',
     title: 'Hotel Management System',
-    stack: 'HTML · CSS · JavaScript',
-    url: 'https://github.com/Haneesh-M/Hotel-Management-System',
+    category: 'Backend & Full-Stack',
+    description:
+      'Responsive booking and customer workflow interface engineered with clean semantic HTML, CSS, and vanilla JavaScript.',
+    metric: 'Responsive UI Flows',
+    tech: ['HTML5', 'CSS3', 'JavaScript'],
+    image: hotelMgmtImg,
+    codeUrl: 'https://github.com/Haneesh-M/Hotel-Management-System',
+    demoUrl: null,
   },
 ];
 
-export const SKILL_ROWS = [
+export const SKILL_DOMAINS = [
   {
-    label: 'Languages',
-    items: ['Java (17/21)', 'TypeScript', 'JavaScript', 'SQL', 'Python', 'C++'],
+    title: 'Languages',
+    tag: '01',
+    items: ['Java (17 / 21)', 'TypeScript', 'JavaScript', 'SQL', 'Python', 'C++'],
   },
   {
-    label: 'Backend & Messaging',
-    items: ['Spring Boot 3', 'REST APIs', 'WebSockets', 'Apache Kafka', 'Spring Cloud Gateway', 'JPA / Hibernate', 'JdbcTemplate', 'Flyway'],
+    title: 'Backend & Messaging',
+    tag: '02',
+    items: ['Spring Boot 3', 'Apache Kafka', 'WebSockets', 'Spring Cloud Gateway', 'REST APIs', 'JPA / Hibernate', 'JdbcTemplate', 'Flyway'],
   },
   {
-    label: 'Data & Cloud',
-    items: ['PostgreSQL', 'Redis', 'AWS S3', 'MySQL', 'MongoDB', 'SQLite'],
+    title: 'Data, Cache & Cloud',
+    tag: '03',
+    items: ['PostgreSQL', 'Redis', 'ClickHouse', 'AWS S3', 'MySQL', 'MongoDB', 'SQLite'],
   },
   {
-    label: 'Frontend & Testing',
-    items: ['Next.js', 'React', 'Tailwind CSS', 'Docker', 'Prometheus / Grafana', 'JUnit', 'Mockito', 'Git'],
+    title: 'Frontend, DevOps & Testing',
+    tag: '04',
+    items: ['Next.js', 'React', 'Tailwind CSS', 'Docker', 'JUnit / Mockito', 'Prometheus / Grafana', 'Git'],
   },
 ];
 
 export const EXPOSURE_NOTE =
-  'Also used in production: ClickHouse, Spring Security, Spring Retry, Resilience4j, Caffeine, Quartz, JSch (SFTP), OpenTelemetry / Micrometer, HashiCorp Vault, TanStack Query, React Flow, AG Grid, Metabase.';
+  'Also used in production: Spring Security, Spring Retry, Resilience4j, Caffeine, Quartz, JSch (SFTP), OpenTelemetry / Micrometer, HashiCorp Vault, TanStack Query, React Flow, AG Grid, Metabase.';
 
-export const EDUCATION = {
-  school: 'Amrita School of Engineering, Coimbatore',
-  degree: 'B.Tech — Computer Science and Engineering',
-  duration: '2022 — 2026',
-  location: 'Ettimadai, Tamil Nadu',
-  cgpa: '7.68 CGPA',
-  coursework: 'DSA · Operating Systems · Computer Networks · OOP · DBMS · Computer Architecture',
-};
+export const EDUCATION_LIST = [
+  {
+    school: 'Amrita School of Engineering, Coimbatore',
+    degree: 'B.Tech — Computer Science and Engineering',
+    duration: '2022 — 2026',
+    location: 'Ettimadai, Tamil Nadu',
+    grade: '7.7 CGPA',
+    coursework: 'DSA · Operating Systems · Computer Networks · OOP · DBMS · Computer Architecture',
+  },
+  {
+    school: 'Sri Chaitanya Junior College',
+    degree: 'MPC — Higher Secondary Education',
+    duration: '2020 — 2022',
+    location: 'Gudavalli, Andhra Pradesh',
+    grade: '96.5%',
+  },
+  {
+    school: 'Viswabharathi High School',
+    degree: 'Secondary Education',
+    duration: '2019 — 2020',
+    location: 'Gudivada, Andhra Pradesh',
+    grade: '98.8%',
+  },
+];
 
 export const CERTIFICATIONS = [
   {
@@ -198,5 +335,15 @@ export const CERTIFICATIONS = [
     title: 'Web Development Bootcamp',
     issuer: 'Udemy',
     url: 'https://drive.google.com/file/d/1_Umz2sUMcO6CkfZQli4825balUtjHgia/view?usp=sharing',
+  },
+  {
+    title: 'Data Science',
+    issuer: 'Infosys Springboard',
+    url: 'https://drive.google.com/file/d/1iw_ypDogcJwdskCwf8NQtygWbE_0FUkX/view?usp=drive_link',
+  },
+  {
+    title: 'Blockchain Technology',
+    issuer: 'Anokha (Amrita)',
+    url: 'https://drive.google.com/file/d/1qbG8OmuLHOLIoFH5O_dzjgqEvxx02qm_/view?usp=drive_link',
   },
 ];

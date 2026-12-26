@@ -13,7 +13,7 @@ const StatCard = ({ limit, title, suffix }) => {
                     setIsVisible(true);
                 }
             },
-            { threshold: 0.5 }
+            { threshold: 0.4 }
         );
 
         if (cardRef.current) {
@@ -26,7 +26,7 @@ const StatCard = ({ limit, title, suffix }) => {
         if (!isVisible) return;
 
         let start = 0;
-        const duration = 2000;
+        const duration = 1600;
         const increment = limit / (duration / 16);
 
         const timer = setInterval(() => {
@@ -35,14 +35,13 @@ const StatCard = ({ limit, title, suffix }) => {
                 clearInterval(timer);
                 setCount(limit);
             } else {
-                setCount(start); // Using float values during increment
+                setCount(start);
             }
         }, 16);
 
         return () => clearInterval(timer);
     }, [isVisible, limit]);
 
-    // Format count to show decimals for CGPA
     const displayCount = limit % 1 !== 0 ? count.toFixed(2) : Math.ceil(count);
 
     return (
@@ -57,10 +56,10 @@ const StatCard = ({ limit, title, suffix }) => {
 
 const Stats = () => {
     const statsData = [
-        { limit: 10, title: "Projects Completed", suffix: "+" },
-        { limit: 7, title: "Technologies", suffix: "+" },
-        { limit: 5, title: "Certifications", suffix: "+" },
-        { limit: 7.68, title: "CGPA", suffix: "" }
+        { limit: 700, title: 'Production Commits', suffix: '+' },
+        { limit: 8, title: 'Microservices Built', suffix: '' },
+        { limit: 100, title: 'Unit Test Files', suffix: '+' },
+        { limit: 7.7, title: 'B.Tech CSE CGPA', suffix: '' },
     ];
 
     return (

@@ -10,45 +10,55 @@ const About = () => {
                 <div className="about-content">
                     <div className="about-image-wrapper">
                         <div className="about-image glass-card">
-                            <div className="image-placeholder">
-                                <span>Code. Build. Innovate.</span>
+                            <div className="image-placeholder" style={{ flexDirection: 'column', gap: '1rem' }}>
+                                <span style={{ fontSize: '1.75rem', color: 'var(--text-primary)' }}>
+                                    Code. Build. Scale.
+                                </span>
+                                <span style={{ fontSize: '0.95rem', fontWeight: 500, color: 'var(--text-secondary)', maxWidth: '280px' }}>
+                                    Java 21 · Spring Boot 3 · Kafka · PostgreSQL · Redis · Next.js
+                                </span>
                             </div>
                         </div>
                         <div className="about-experience glass-card">
-                            <h3>B.Tech Student</h3>
-                            <p>Amrita School of Engineering(Coimbatore)</p>
-                            <p className="text-accent">Class of 2026</p>
+                            <h3>Software Engineer</h3>
+                            <p>Credresolve · Gurugram</p>
+                            <p className="text-accent">B.Tech CSE &apos;26 · Amrita</p>
                         </div>
                     </div>
 
                     <div className="about-text">
-                        <h3 className="about-subtitle">Objective</h3>
+                        <h3 className="about-subtitle">Engineering Focus</h3>
                         <p className="about-description">
-                            Motivated software engineer with a strong interest in building reliable, scalable, and user-focused solutions. Seeking opportunities to apply and expand technical skills in a dynamic engineering environment, contribute to impactful projects, and grow through collaboration, innovation, and continuous learning.
+                            I am a Computer Science graduate (B.Tech, Amrita School of Engineering, 2026) focused on designing dependable backend systems and end-to-end web software. My work centers on clean API contracts, fault-tolerant asynchronous processing, relational &amp; analytical data modeling, and thorough automated testing.
+                        </p>
+                        <p className="about-description" style={{ marginTop: '1rem' }}>
+                            At Credresolve, I work across 8 microservices (Java 21 / Spring Boot 3 &amp; Next.js / TypeScript) powering a multi-tenant CPaaS, cloud dialer, and CRM platform—shipping 700+ non-merge commits, real-time WebSocket chat, Kafka bulk pipelines, ClickHouse analytics, AWS S3 workflows, and 100+ unit test files.
                         </p>
 
-                        <h3 className="about-subtitle mt-2">Key Strengths</h3>
+                        <h3 className="about-subtitle mt-2">Core Strengths</h3>
                         <ul className="strength-list">
                             <li>
-                                <span className="strength-icon">🚀</span>
-                                <span>Building reliable, scalable solutions</span>
+                                <span className="strength-icon">⚡</span>
+                                <span>Event-driven Kafka &amp; real-time WebSocket systems</span>
                             </li>
                             <li>
-                                <span className="strength-icon">💻</span>
-                                <span>Strong technical foundation</span>
+                                <span className="strength-icon">🧱</span>
+                                <span>Clean microservices &amp; multi-tenant API design</span>
                             </li>
                             <li>
-                                <span className="strength-icon">📚</span>
-                                <span>Continuous learning mindset</span>
+                                <span className="strength-icon">🗄️</span>
+                                <span>PostgreSQL, Redis &amp; ClickHouse data modeling</span>
                             </li>
                             <li>
-                                <span className="strength-icon">🤝</span>
-                                <span>Collaboration and innovation</span>
+                                <span className="strength-icon">🧪</span>
+                                <span>Automated testing &amp; production observability</span>
                             </li>
                         </ul>
 
                         <div className="about-cta">
-                            <a href="https://drive.google.com/file/d/1O4x89fysK8_nNPhUw6QpBtzXUuNaUdhA/view" target="_blank" rel="noopener noreferrer" className="btn-primary">Download </a>
+                            <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="btn-primary">
+                                Download Resume
+                            </a>
                             <a href="#contact" className="btn-outline">Contact Me</a>
                         </div>
                     </div>

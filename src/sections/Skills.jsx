@@ -7,36 +7,52 @@ const Skills = () => {
     const categories = [
         { id: 'All', icon: '🌟', label: 'All Skills' },
         { id: 'Languages', icon: '💻', label: 'Languages' },
+        { id: 'Backend', icon: '⚙️', label: 'Backend & Messaging' },
+        { id: 'Databases', icon: '🗄️', label: 'Data & Cloud' },
         { id: 'Frontend', icon: '🎨', label: 'Frontend' },
-        { id: 'Backend', icon: '⚙️', label: 'Backend' },
-        { id: 'Databases', icon: '🗄️', label: 'Databases' },
-        { id: 'Tools', icon: '🛠️', label: 'Tools & Tech' }
+        { id: 'Tools', icon: '🛠️', label: 'DevOps & Testing' },
     ];
 
     const allSkills = [
-        { name: 'Python', category: 'Languages', icon: '🐍' },
-        { name: 'C', category: 'Languages', icon: 'C' },
-        { name: 'C++', category: 'Languages', icon: 'C++' },
+        { name: 'Java (17 / 21)', category: 'Languages', icon: '☕' },
+        { name: 'TypeScript', category: 'Languages', icon: 'TS' },
         { name: 'JavaScript', category: 'Languages', icon: 'JS' },
-        { name: 'HTML', category: 'Languages', icon: '📄' },
-        { name: 'CSS', category: 'Languages', icon: '🎨' },
-        { name: 'React.js', category: 'Frontend', icon: '⚛️' },
-        { name: 'HTML5', category: 'Frontend', icon: '🌐' },
-        { name: 'CSS3', category: 'Frontend', icon: '💅' },
-        { name: 'Node.js', category: 'Backend', icon: '🟢' },
-        { name: 'Express.js', category: 'Backend', icon: '🚂' },
-        { name: 'MongoDB', category: 'Databases', icon: '🍃' },
+        { name: 'SQL', category: 'Languages', icon: '📊' },
+        { name: 'Python', category: 'Languages', icon: '🐍' },
+        { name: 'C++', category: 'Languages', icon: 'C++' },
+
+        { name: 'Spring Boot 3', category: 'Backend', icon: '🍃' },
+        { name: 'Apache Kafka', category: 'Backend', icon: '📡' },
+        { name: 'WebSockets', category: 'Backend', icon: '🔌' },
+        { name: 'Spring Cloud Gateway', category: 'Backend', icon: '🚪' },
+        { name: 'REST APIs', category: 'Backend', icon: '🔗' },
+        { name: 'JPA / Hibernate', category: 'Backend', icon: '🧩' },
+        { name: 'Flyway', category: 'Backend', icon: '🛫' },
+        { name: 'Node.js / Express', category: 'Backend', icon: '🟢' },
+
+        { name: 'PostgreSQL', category: 'Databases', icon: '🐘' },
+        { name: 'Redis', category: 'Databases', icon: '⚡' },
+        { name: 'ClickHouse', category: 'Databases', icon: '📈' },
+        { name: 'AWS S3', category: 'Databases', icon: '☁️' },
         { name: 'MySQL', category: 'Databases', icon: '🐬' },
-        { name: 'Unity', category: 'Tools', icon: '🎮' },
+        { name: 'MongoDB', category: 'Databases', icon: '🌿' },
+        { name: 'SQLite', category: 'Databases', icon: '💾' },
+
+        { name: 'Next.js', category: 'Frontend', icon: '▲' },
+        { name: 'React', category: 'Frontend', icon: '⚛️' },
+        { name: 'Tailwind CSS', category: 'Frontend', icon: '💨' },
+        { name: 'HTML5 / CSS3', category: 'Frontend', icon: '🌐' },
+
+        { name: 'Docker', category: 'Tools', icon: '🐳' },
+        { name: 'JUnit / Mockito', category: 'Tools', icon: '🧪' },
+        { name: 'Prometheus / Grafana', category: 'Tools', icon: '📉' },
         { name: 'Git & GitHub', category: 'Tools', icon: '🐙' },
-        { name: 'XAMPP', category: 'Tools', icon: '🟠' },
-        { name: 'VS Code', category: 'Tools', icon: '💻' },
-        { name: 'OpenCV', category: 'Tools', icon: '👁️' }
     ];
 
-    const filteredSkills = activeCategory === 'All'
-        ? allSkills
-        : allSkills.filter(skill => skill.category === activeCategory);
+    const filteredSkills =
+        activeCategory === 'All'
+            ? allSkills
+            : allSkills.filter((skill) => skill.category === activeCategory);
 
     return (
         <section id="skills" className="skills-section section">
@@ -44,7 +60,6 @@ const Skills = () => {
                 <h2 className="section-title">Technical Skills</h2>
 
                 <div className="skills-layout">
-                    {/* Sidebar */}
                     <div className="skills-sidebar glass-card">
                         <h3 className="sidebar-title">Categories</h3>
                         <ul className="category-list">
@@ -62,7 +77,6 @@ const Skills = () => {
                         </ul>
                     </div>
 
-                    {/* Main Content */}
                     <div className="skills-content">
                         <div className="skills-grid">
                             {filteredSkills.map((skill, index) => (
@@ -73,6 +87,17 @@ const Skills = () => {
                                 </div>
                             ))}
                         </div>
+
+                        <p
+                            style={{
+                                marginTop: '1.5rem',
+                                fontSize: '0.9rem',
+                                color: 'var(--text-secondary)',
+                                lineHeight: 1.6,
+                            }}
+                        >
+                            <strong>Also used in production:</strong> Spring Security, Spring Retry, Resilience4j, Caffeine, Quartz, JSch (SFTP), OpenTelemetry / Micrometer, HashiCorp Vault, TanStack Query, React Flow, AG Grid, Metabase.
+                        </p>
                     </div>
                 </div>
             </div>

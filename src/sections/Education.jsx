@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import './Education.css';
 
-const EducationItem = ({ index, institution, degree, date, grade, location }) => {
+const EducationItem = ({ index, institution, degree, date, grade, location, coursework }) => {
     const itemRef = useRef(null);
 
     useEffect(() => {
@@ -31,6 +31,11 @@ const EducationItem = ({ index, institution, degree, date, grade, location }) =>
                     <span className="edu-date">{date}</span>
                 </div>
                 <h4 className="degree">{degree}</h4>
+                {coursework && (
+                    <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', marginBottom: '0.75rem' }}>
+                        {coursework}
+                    </p>
+                )}
                 <div className="edu-footer">
                     <span className="location">📍 {location}</span>
                     <span className="grade-badge">{grade}</span>
@@ -43,32 +48,33 @@ const EducationItem = ({ index, institution, degree, date, grade, location }) =>
 const Education = () => {
     const educationData = [
         {
-            institution: "Amrita School of Engineering(Coimbatore)",
-            degree: "B.Tech - Computer Science and Engineering",
-            date: "Sept 2022 – June 2026",
-            grade: "CGPA: 7.68",
-            location: "Ettimadai, Tamil Nadu"
+            institution: 'Amrita School of Engineering, Coimbatore',
+            degree: 'B.Tech — Computer Science and Engineering',
+            date: '2022 — 2026',
+            grade: 'CGPA: 7.7',
+            location: 'Ettimadai, Tamil Nadu',
+            coursework: 'DSA · Operating Systems · Computer Networks · OOP · DBMS · Computer Architecture',
         },
         {
-            institution: "Sri Chaitanya Junior College",
-            degree: "MPC - Higher Secondary Education",
-            date: "June 2020 – Aug 2022",
-            grade: "96.5%",
-            location: "Gudavalli, Andhra Pradesh"
+            institution: 'Sri Chaitanya Junior College',
+            degree: 'MPC — Higher Secondary Education',
+            date: '2020 — 2022',
+            grade: '96.5%',
+            location: 'Gudavalli, Andhra Pradesh',
         },
         {
-            institution: "Viswabharathi High School",
-            degree: "Secondary Education",
-            date: "July 2019 – June 2020",
-            grade: "98.8%",
-            location: "Gudivada, Andhra Pradesh"
-        }
+            institution: 'Viswabharathi High School',
+            degree: 'Secondary Education',
+            date: '2019 — 2020',
+            grade: '98.8%',
+            location: 'Gudivada, Andhra Pradesh',
+        },
     ];
 
     return (
         <section id="education" className="education-section section">
             <div className="container">
-                <h2 className="section-title">Education Journey</h2>
+                <h2 className="section-title">Education</h2>
 
                 <div className="timeline-container">
                     <div className="timeline-line"></div>
